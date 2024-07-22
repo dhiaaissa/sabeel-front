@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
 
-<<<<<<< HEAD
- ThemeData mainTheme = ThemeData(
-=======
 ThemeData mainTheme = ThemeData(
->>>>>>> origin/home_feature
   primarySwatch: Colors.blue,
   colorScheme: ColorScheme.light(
     primary: Colors.blue,
@@ -21,8 +17,4 @@ ThemeData mainTheme = ThemeData(
     backgroundColor: Colors.blue,
     foregroundColor: Colors.white,
   ),
-<<<<<<< HEAD
 );
-=======
-);
->>>>>>> origin/home_feature
