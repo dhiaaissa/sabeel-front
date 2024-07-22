@@ -4,12 +4,13 @@ const baseUrl = "";
 //KEYS
 
 ///new
-const Color kPrimaryColor = Color(0XFF0165FC);
+const Color kPrimaryColor = Color(0x007c15fe);
 const Color kGreyColor = Color(0XFF7E838B);
 const Color kLightGreyColor = Color(0XFFE0E1E3);
 const Color kLighterGreyColor = Color(0XFFF5F6F6);
 const Color kBlackColor = Color(0XFF111928);
 const Color kDangerColor = Color(0XFFfe4a46);
+const Color myColor = Color(0xFF6E63A9);
 
 ///template
 Color kMainColor = const Color(0xFF4C5DF4);
