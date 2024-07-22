@@ -9,7 +9,7 @@ class AppProgressIndicator extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Container(
-        padding: EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(16.0),
         width: MediaQuery.of(context).size.width / 4,
         color: Colors.white,
         child: Center(

@@ -32,14 +32,14 @@ class BottomNavBar extends StatelessWidget {
         ),
       ],
       currentIndex: currentIndex,
-      selectedItemColor: Color.fromARGB(255, 179, 54, 168),
+      selectedItemColor: const Color.fromARGB(255, 179, 54, 168),
       unselectedItemColor: Colors.grey,
       backgroundColor: Colors.white,
       selectedIconTheme:
-          IconThemeData(size: 30, color: Color.fromARGB(255, 179, 54, 168)),
-      unselectedIconTheme: IconThemeData(size: 24, color: Colors.grey),
-      selectedLabelStyle: TextStyle(fontWeight: FontWeight.bold),
-      unselectedLabelStyle: TextStyle(fontWeight: FontWeight.normal),
+          const IconThemeData(size: 30, color: Color.fromARGB(255, 179, 54, 168)),
+      unselectedIconTheme: const IconThemeData(size: 24, color: Colors.grey),
+      selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold),
+      unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.normal),
       onTap: onTap,
     );
   }

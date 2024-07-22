@@ -4,7 +4,7 @@ const baseUrl = "";
 //KEYS
 
 ///new
-const Color kPrimaryColor = Color(0X7C15FE);
+const Color kPrimaryColor = Color(0x007c15fe);
 const Color kGreyColor = Color(0XFF7E838B);
 const Color kLightGreyColor = Color(0XFFE0E1E3);
 const Color kLighterGreyColor = Color(0XFFF5F6F6);

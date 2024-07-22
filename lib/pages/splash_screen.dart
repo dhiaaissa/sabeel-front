@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:sabeel/routes/route_manager.dart';
 import 'package:sabeel/widgets/app_progress_indicator.dart';
@@ -22,17 +21,19 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return const Scaffold(
       backgroundColor: Colors.white,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: const [
+          children: [
             Image(
-              image: AssetImage('assets/logoapp.png'),
+              image:
+                  AssetImage('assets/logoapp.png'), // Update with the new image
               width: 170.0, // Adjust size as needed
               height: 170.0,
             ),
+            SizedBox(height: 20), // Space between image and progress indicator
             AppProgressIndicator(),
           ],
         ),

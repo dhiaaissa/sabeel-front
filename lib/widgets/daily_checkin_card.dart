@@ -7,13 +7,13 @@ class DailyCheckInCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.0)),
-      color: Color(0xFF6E63A9), 
+      color: const Color(0xFF6E63A9), 
       child: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
+            const Text(
               'Enregistrement quotidien',
               style: TextStyle(
                 fontSize: 18.0,
@@ -21,14 +21,14 @@ class DailyCheckInCard extends StatelessWidget {
                 color: Colors.white,
               ),
             ),
-            SizedBox(height: 8.0),
-            Text(
+            const SizedBox(height: 8.0),
+            const Text(
               'Vous obtiendrez des points supplémentaires lors de votre septième enregistrement chaque semaine.',
               style: TextStyle(
                 color: Colors.white, 
               ),
             ),
-            SizedBox(height: 16.0),
+            const SizedBox(height: 16.0),
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
@@ -63,7 +63,7 @@ class DailyCheckInCard extends StatelessWidget {
                             ),
                           ),
                         ),
-                        SizedBox(height: 4.0),
+                        const SizedBox(height: 4.0),
                         Text(
                           'Jour ${index + 1}',
                           style: TextStyle(
@@ -76,7 +76,7 @@ class DailyCheckInCard extends StatelessWidget {
                 }),
               ),
             ),
-            SizedBox(height: 16.0),
+            const SizedBox(height: 16.0),
             Center(
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
@@ -87,7 +87,7 @@ class DailyCheckInCard extends StatelessWidget {
                   ),
                 ),
                 onPressed: () {},
-                child: Text(
+                child: const Text(
                   'Enregistrez-vous maintenant',
                   style: TextStyle(
                     color: Color(0xFFB8ACFF),
