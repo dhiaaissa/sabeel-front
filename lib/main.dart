@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:sabeel/consts/styles.dart';
 import 'package:sabeel/routes/route_manager.dart';
 
-import 'features/home_page/views/home_view.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -23,7 +22,7 @@ class MyApp extends StatelessWidget {
       onGenerateRoute: RouteManager.onGenerateRoute,
       initialRoute: RouteManager.loadingPage,
       theme: mainTheme,
-      home: const HomePage(),
+     
     );
   }
 }

@@ -1,10 +1,50 @@
 import 'package:flutter/material.dart';
+import 'package:sabeel/features/programme/formation/model/formation_model.dart';
+import 'package:sabeel/widgets/formation_card.dart';
+import 'package:sabeel/widgets/search_bar.dart' as custom;
+import 'formation_detail_page.dart';
 
 class FormationsTab extends StatelessWidget {
-  const FormationsTab({super.key});
+  final List<FormationModel> formations;
+
+  const FormationsTab({super.key, required this.formations});
 
   @override
   Widget build(BuildContext context) {
-    return Center(child: Text('Formations content goes here'));
+    return Column(
+      children: [
+        const Padding(
+          padding: EdgeInsets.all(16.0),
+          child: custom.SearchBar(),
+        ),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: GridView.builder(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 16.0,
+                mainAxisSpacing: 16.0,
+                childAspectRatio: 0.9,
+              ),
+              itemCount: formations.length,
+              itemBuilder: (context, index) {
+                return FormationCard(
+                  formation: formations[index],
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => FormationDetailPage(formation: formations[index]),
+                      ),
+                    );
+                  },
+                );
+              },
+            ),
+          ),
+        ),
+      ],
+    );
   }
 }
