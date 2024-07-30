@@ -1,0 +1,70 @@
+import 'package:flutter/material.dart';
+import 'package:sabeel/features/programme/emplois/model/emploi_model.dart';
+
+
+class EmploiCard extends StatelessWidget {
+  final EmploiModel emploi;
+
+  const EmploiCard({super.key, required this.emploi});
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.0)),
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 8.0),
+              decoration: BoxDecoration(
+                color: Colors.orange.shade100,
+                borderRadius: BorderRadius.circular(12.0),
+              ),
+              child: Text(
+                'Get ${emploi.points} points',
+                style: TextStyle(
+                  color: Colors.orange.shade700,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            const SizedBox(height: 8.0),
+            Text(
+              emploi.title,
+              style: const TextStyle(
+                fontSize: 16.0,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 4.0),
+            Text(
+              emploi.experience,
+              style: const TextStyle(
+                fontSize: 14.0,
+                color: Colors.grey,
+              ),
+            ),
+            const Spacer(),
+            Center(
+              child: OutlinedButton(
+                style: OutlinedButton.styleFrom(
+                  side: const BorderSide(color: Colors.purple),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(30.0),
+                  ),
+                ),
+                onPressed: () {},
+                child: const Text(
+                  'Postuler',
+                  style: TextStyle(color: Colors.purple),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

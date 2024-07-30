@@ -30,6 +30,36 @@ class EventViewModel extends ChangeNotifier {
         time: '10:00AM - 12:00AM',
         category: 'workshop', 
       ),
+        EventModel(
+        title: 'Intégration JCI',
+        location: 'Bâtiment IAC',
+        time: '10:00AM - 12:00AM',
+        category: 'conference', 
+      ),
+      EventModel(
+        title: 'bibliothèque humaine',
+        location: 'Bâtiment IAC',
+        time: '10:00AM - 12:00AM',
+        category: 'exhibition', 
+      ),
+      EventModel(
+        title: 'Integration ABC',
+        location: 'Bâtiment IAC',
+        time: '10:00AM - 12:00AM',
+        category: 'workshop', 
+      ),
+       EventModel(
+        title: 'bibliothèque humaine',
+        location: 'Bâtiment IAC',
+        time: '10:00AM - 12:00AM',
+        category: 'exhibition', 
+      ),
+       EventModel(
+        title: 'bibliothèque humaine',
+        location: 'Bâtiment IAC',
+        time: '10:00AM - 12:00AM',
+        category: 'exhibition', 
+      ),
     ];
     notifyListeners();
   }
