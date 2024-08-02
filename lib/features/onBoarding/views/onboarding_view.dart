@@ -65,7 +65,7 @@ class OnBoarding extends StatelessWidget {
                 onPressed: () {
                   // function qr code bl cam
 
-                  Navigator.pushReplacementNamed(context, '/home');
+                  Navigator.pushReplacementNamed(context, '/signin');
                 },
                 child: const Text(
                   'Scanner votre code QR',
