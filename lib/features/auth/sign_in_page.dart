@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sabeel/routes/route_manager.dart';
 
 class SignInPage extends StatefulWidget {
   const SignInPage({Key? key}) : super(key: key);
@@ -40,10 +41,10 @@ class _SignInPageState extends State<SignInPage> {
               ),
             ),
             padding: const EdgeInsets.all(32.0),
-            child: Column(
+            child: const Column(
               children: [
-                const SizedBox(height: 60),
-                const Text(
+                SizedBox(height: 60),
+                Text(
                   'Content de te revoir! Heureux de vous revoir!',
                   style: TextStyle(
                     fontSize: 20,
@@ -52,7 +53,7 @@ class _SignInPageState extends State<SignInPage> {
                   ),
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: 20),
+                SizedBox(height: 20),
               ],
             ),
           ),
@@ -105,7 +106,9 @@ class _SignInPageState extends State<SignInPage> {
                         Align(
                           alignment: Alignment.centerRight,
                           child: TextButton(
-                            onPressed: () {},
+                            onPressed: () {
+                          Navigator.pushNamed(context, RouteManager.forgetpass);
+                            },
                             child: const Text(
                               'Mot de passe oublié?',
                               style: TextStyle(color: Colors.black),
@@ -134,10 +137,6 @@ class _SignInPageState extends State<SignInPage> {
                             onPressed: () {
                               Navigator.pushNamed(context, '/home');
                             },
-                            child: const Text('Vérifier',
-                                 style: TextStyle(
-                                  color: Colors.white,
-                                 ), ),
                             style: ElevatedButton.styleFrom(
                               backgroundColor: const Color(0xFF8A56AC),
                               padding: const EdgeInsets.symmetric(
@@ -148,6 +147,10 @@ class _SignInPageState extends State<SignInPage> {
                               ),
                               textStyle: const TextStyle(fontSize: 16),
                             ),
+                            child: const Text('Vérifier',
+                                 style: TextStyle(
+                                  color: Colors.white,
+                                 ), ),
                           ),
                         ),
                       ],
@@ -164,7 +167,7 @@ class _SignInPageState extends State<SignInPage> {
                     children: [
                       Flexible(
                         child: IconButton(
-                          icon:   Image(
+                          icon:   const Image(
               image:
                   AssetImage('assets/facebook.png'), // Update with the new image
               width: 80.0, // Adjust size as needed
@@ -177,7 +180,7 @@ class _SignInPageState extends State<SignInPage> {
                       const SizedBox(width: 20),
                       Flexible(
                         child: IconButton(
-                              icon:   Image(
+                              icon:   const Image(
               image:
                   AssetImage('assets/google.png'), // Update with the new image
               width: 70.0, // Adjust size as needed

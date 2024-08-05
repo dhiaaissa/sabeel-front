@@ -76,9 +76,9 @@ class ApplicationPage extends StatelessWidget {
                     color: Colors.grey.shade200,
                     borderRadius: BorderRadius.circular(12.0),
                   ),
-                  child: Row(
+                  child: const Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    children: const [
+                    children: [
                       Icon(Icons.file_upload, color: Colors.purple),
                       SizedBox(width: 8.0),
                       Text(

@@ -41,10 +41,10 @@ class _SignUpPageState extends State<SignUpPage> {
               ),
             ),
             padding: const EdgeInsets.all(32.0),
-            child: Column(
+            child: const Column(
               children: [
-                const SizedBox(height: 60),
-                const Text(
+                SizedBox(height: 60),
+                Text(
                   'Bonjour! Inscrivez-vous pour commencer',
                   style: TextStyle(
                     fontSize: 20,
@@ -53,7 +53,7 @@ class _SignUpPageState extends State<SignUpPage> {
                   ),
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: 20),
+                SizedBox(height: 20),
               ],
             ),
           ),
@@ -147,11 +147,6 @@ class _SignUpPageState extends State<SignUpPage> {
                           width: double.infinity,
                           child: ElevatedButton(
                             onPressed: () {},
-                            child: const Text('S\'inscrire',
-                            style: TextStyle(
-                              color: Colors.white,
-                            ),
-                            ),
                             style: ElevatedButton.styleFrom(
                               backgroundColor: const Color(0xFF8A56AC),
                               padding: const EdgeInsets.symmetric(
@@ -161,6 +156,11 @@ class _SignUpPageState extends State<SignUpPage> {
                                 borderRadius: BorderRadius.circular(30.0),
                               ),
                               textStyle: const TextStyle(fontSize: 16),
+                            ),
+                            child: const Text('S\'inscrire',
+                            style: TextStyle(
+                              color: Colors.white,
+                            ),
                             ),
                           ),
                         ),
@@ -178,7 +178,7 @@ class _SignUpPageState extends State<SignUpPage> {
                     children: [
                       Flexible(
                         child: IconButton(
-                          icon:   Image(
+                          icon:   const Image(
               image:
                   AssetImage('assets/facebook.png'), 
               width: 80.0, 
@@ -191,7 +191,7 @@ class _SignUpPageState extends State<SignUpPage> {
                       const SizedBox(width: 20),
                       Flexible(
                         child: IconButton(
-                              icon:   Image(
+                              icon:   const Image(
               image:
                   AssetImage('assets/google.png'), 
               width: 70.0, 

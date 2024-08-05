@@ -85,7 +85,7 @@ class EmploiDetailPage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8.0),
-              Column(
+              const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                // children: emploi.title.map((req) => _buildRequirementItem(req)).toList(),
               ),
