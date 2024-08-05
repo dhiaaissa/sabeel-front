@@ -20,9 +20,9 @@ class ProgrammeScreen extends StatelessWidget {
       child: Scaffold(
         body: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 16.0), 
-              child: const TabBar(
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 16.0), 
+              child: TabBar(
                 indicatorColor: Colors.purple,
                 indicatorWeight: 3.0,
                 labelColor: Colors.purple,

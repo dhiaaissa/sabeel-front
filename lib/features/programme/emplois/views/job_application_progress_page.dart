@@ -113,7 +113,7 @@ class JobApplicationProgressPage extends StatelessWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => JobApplicationSuccessPage(),
+                      builder: (context) => const JobApplicationSuccessPage(),
                     ),
                   );
                 },

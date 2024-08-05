@@ -28,19 +28,19 @@ class TicketSuccessPage extends StatelessWidget {
             Card(
               elevation: 2.0,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.0)),
-              child: Padding(
-                padding: const EdgeInsets.all(16.0),
+              child: const Padding(
+                padding: EdgeInsets.all(16.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Jeu de charité', style: TextStyle(fontSize: 18.0, fontWeight: FontWeight.bold)),
-                    const SizedBox(height: 4.0),
-                    const Text('10 Juin 2022  •  7:00 - 12:00 PM'),
-                    const SizedBox(height: 8.0),
-                    const Text('x1 Billet adulte'),
-                    const Text('B 14'),
-                    const SizedBox(height: 8.0),
-                    const Text('Votre paiement a réussi !!', style: TextStyle(color: Colors.green)),
+                    Text('Jeu de charité', style: TextStyle(fontSize: 18.0, fontWeight: FontWeight.bold)),
+                    SizedBox(height: 4.0),
+                    Text('10 Juin 2022  •  7:00 - 12:00 PM'),
+                    SizedBox(height: 8.0),
+                    Text('x1 Billet adulte'),
+                    Text('B 14'),
+                    SizedBox(height: 8.0),
+                    Text('Votre paiement a réussi !!', style: TextStyle(color: Colors.green)),
                   ],
                 ),
               ),
