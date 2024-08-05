@@ -40,8 +40,8 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
               ),
             ),
             padding: const EdgeInsets.all(32.0),
-            child: Column(
-              children: const [
+            child: const Column(
+              children: [
                 SizedBox(height: 60),
                 Text(
                   'Mot de passe oublié?',

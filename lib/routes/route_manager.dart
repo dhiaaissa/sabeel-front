@@ -1,14 +1,23 @@
 import 'package:flutter/material.dart';
-import 'package:sabeel/features/auth/forgot_password_page.dart';
-import 'package:sabeel/features/auth/sign_in_page.dart';
-import 'package:sabeel/features/auth/sign_up_page.dart';
-import 'package:sabeel/features/auth/verification_page.dart';
-import 'package:sabeel/features/auth/success_page.dart';
-import 'package:sabeel/features/auth/failure_page.dart';
+import 'package:sabeel/features/auth/views/failure_page.dart';
+import 'package:sabeel/features/auth/views/forgot_password_page.dart';
+import 'package:sabeel/features/auth/views/sign_in_page.dart';
+import 'package:sabeel/features/auth/views/sign_up_page.dart';
+import 'package:sabeel/features/auth/views/success_page.dart';
+import 'package:sabeel/features/auth/views/verification_page.dart';
+
 import 'package:sabeel/features/home_page/views/home_view.dart';
 import 'package:sabeel/features/onBoarding/views/onboarding_view.dart';
 import 'package:sabeel/features/programme/event/views/succes_ticket.dart';
 import 'package:sabeel/features/programme/programme_screen.dart';
+import 'package:sabeel/features/settings/views/contact_page.dart';
+import 'package:sabeel/features/settings/views/faq_page.dart';
+import 'package:sabeel/features/settings/views/help_page.dart';
+import 'package:sabeel/features/settings/views/language_page.dart';
+import 'package:sabeel/features/settings/views/notifications_page.dart';
+import 'package:sabeel/features/settings/views/points_page.dart';
+import 'package:sabeel/features/settings/views/profile_page.dart';
+import 'package:sabeel/features/settings/views/settings_page.dart';
 import 'package:sabeel/pages/splash_screen.dart';
 
 class RouteManager {
@@ -24,6 +33,14 @@ class RouteManager {
   static const String verification = '/verification';
   static const String success = '/success';
   static const String failure = '/failure';
+  static const String setting = '/settings';
+  static const String profile = '/profile';
+  static const String points = '/points';
+  static const String notifications = '/notifications';
+  static const String language = '/language';
+  static const String contact = '/contact';
+  static const String faq = '/faq';
+  static const String help = '/help';
 
   static Route<dynamic>? onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
@@ -49,6 +66,22 @@ class RouteManager {
         return MaterialPageRoute(builder: (_) => const SuccessPage());
       case failure:
         return MaterialPageRoute(builder: (_) => const FailurePage());
+      case setting:
+        return MaterialPageRoute(builder: (_) => const SettingsPage());
+      case profile:
+        return MaterialPageRoute(builder: (_) => const ProfilePage());
+      case points:
+        return MaterialPageRoute(builder: (_) => const PointsPage());
+      case notifications:
+        return MaterialPageRoute(builder: (_) => const NotificationsPage());
+      case language:
+        return MaterialPageRoute(builder: (_) => const LanguagePage());
+      case contact:
+        return MaterialPageRoute(builder: (_) => const ContactPage());
+      case faq:
+        return MaterialPageRoute(builder: (_) => const FAQPage());
+      case help:
+        return MaterialPageRoute(builder: (_) => const HelpPage());
       default:
         return MaterialPageRoute(
           builder: (_) => const Scaffold(

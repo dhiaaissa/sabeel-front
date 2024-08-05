@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sabeel/features/programme/programme_screen.dart';
+import 'package:sabeel/features/settings/views/settings_page.dart';
+
 import 'package:sabeel/widgets/bottom_nav_bar.dart';
 import 'package:sabeel/widgets/daily_checkin_card.dart';
 import 'package:sabeel/widgets/job_offers_card.dart';
@@ -21,7 +23,7 @@ class _HomePageState extends State<HomePage> {
     const HomeContent(),
     const ProgrammeScreen(),
     const Center(child: Text('Mission content goes here')),
-    const Center(child: Text('Paramètres content goes here')),
+    const SettingsPage(),
   ];
 
   void _onBottomNavTap(int index) {
@@ -33,21 +35,23 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(_currentIndex == 0
-            ? 'Bonjour, Marissa Edward'
-            : _currentIndex == 1
-                ? 'Programme'
-                : _currentIndex == 2
-                    ? 'Mission'
-                    : 'Paramètres'),
-        backgroundColor: const Color(0xFF6E63A9),
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(
-            bottom: Radius.circular(20.0),
-          ),
-        ),
-      ),
+      appBar: _currentIndex == 0 || _currentIndex == 1 || _currentIndex == 2 || _currentIndex == 3
+          ? AppBar(
+              title: Text(_currentIndex == 0
+                  ? 'Bonjour, Marissa Edward'
+                  : _currentIndex == 1
+                      ? 'Programme'
+                      : _currentIndex == 2
+                          ? 'Mission'
+                          : 'Paramètres'),
+              backgroundColor: const Color(0xFF6E63A9),
+              shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.vertical(
+                  bottom: Radius.circular(20.0),
+                ),
+              ),
+            )
+          : null,
       body: _pages[_currentIndex],
       bottomNavigationBar: BottomNavBar(
         currentIndex: _currentIndex,
