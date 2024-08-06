@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sabeel/features/settings/views/logout_page.dart';
 import 'package:sabeel/routes/route_manager.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -35,8 +36,13 @@ class SettingsPage extends StatelessWidget {
               'Se déconnecter',
               style: TextStyle(color: Colors.red),
             ),
-            onTap: () {
-              // Handle logout action
+             onTap: () {
+              showDialog(
+                context: context,
+                builder: (BuildContext context) {
+                  return const LogoutDialog();
+                },
+              );
             },
           ),
         ],
@@ -62,8 +68,8 @@ class SettingsSection extends StatelessWidget {
       children: [
         Text(
           title,
-          style: TextStyle(
-            color: Colors.grey.shade700,
+          style: const TextStyle(
+            color: Color(0xff667085),
             fontWeight: FontWeight.bold,
           ),
         ),

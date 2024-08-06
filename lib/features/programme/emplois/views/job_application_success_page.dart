@@ -9,10 +9,10 @@ class JobApplicationSuccessPage extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.black),
+        iconTheme: const IconThemeData(color: Color(0xff111928)),
         title: const Text(
           "Appliquer maintenant",
-          style: TextStyle(color: Colors.black),
+          style: TextStyle(color: Color(0xff111928)),
         ),
       ),
       body: Padding(

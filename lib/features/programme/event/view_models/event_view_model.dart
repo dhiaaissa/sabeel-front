@@ -16,64 +16,96 @@ class EventViewModel extends ChangeNotifier {
         title: 'Intégration JCI',
         location: 'Bâtiment IAC',
         time: '10:00AM - 12:00AM',
-        category: 'conference', 
+        category: 'conference',
       ),
       EventModel(
         title: 'bibliothèque humaine',
         location: 'Bâtiment IAC',
         time: '10:00AM - 12:00AM',
-        category: 'exhibition', 
+        category: 'exhibition',
       ),
       EventModel(
         title: 'Integration ABC',
         location: 'Bâtiment IAC',
         time: '10:00AM - 12:00AM',
-        category: 'workshop', 
+        category: 'workshop',
       ),
-        EventModel(
+      EventModel(
         title: 'Intégration JCI',
         location: 'Bâtiment IAC',
         time: '10:00AM - 12:00AM',
-        category: 'conference', 
+        category: 'conference',
       ),
       EventModel(
         title: 'bibliothèque humaine',
         location: 'Bâtiment IAC',
         time: '10:00AM - 12:00AM',
-        category: 'exhibition', 
+        category: 'exhibition',
       ),
       EventModel(
         title: 'Integration ABC',
         location: 'Bâtiment IAC',
         time: '10:00AM - 12:00AM',
-        category: 'workshop', 
+        category: 'workshop',
       ),
-       EventModel(
+      EventModel(
         title: 'bibliothèque humaine',
         location: 'Bâtiment IAC',
         time: '10:00AM - 12:00AM',
-        category: 'exhibition', 
+        category: 'exhibition',
       ),
-       EventModel(
+      EventModel(
         title: 'bibliothèque humaine',
         location: 'Bâtiment IAC',
         time: '10:00AM - 12:00AM',
-        category: 'exhibition', 
+        category: 'exhibition',
       ),
     ];
     notifyListeners();
   }
 
-  Color getCategoryColor(String category) {
+  LinearGradient getCategoryGradient(String category) {
     switch (category) {
       case 'conference':
-        return Colors.purple;
+        return const LinearGradient(
+          colors: [
+             // Equivalent to #D9D9D900
+            Color(0xFFAF00ED), // Equivalent to #AF00ED
+            Color(0xFF73009C), // Equivalent to #73009C
+          ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        );
       case 'exhibition':
-        return Colors.blue;
+        return const LinearGradient(
+          colors: [
+            // Equivalent to #D9D9D900
+            Color(0xFF7086FF), // Equivalent to #7086FF
+            Color(0xFF263DF1), // Equivalent to #263DF1
+          ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        );
       case 'workshop':
-        return Colors.orange;
+        return const LinearGradient(
+          colors: [
+           
+            Color(0xFFFFBD6D), // Equivalent to #FFBD6D
+            Color(0xFFF08C15), // Equivalent to #F08C15
+          ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        );
       default:
-        return Colors.grey;
+        return LinearGradient(
+          colors: [
+            Colors.grey.shade200,
+            Colors.grey,
+            Colors.grey.shade800,
+          ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        );
     }
   }
 }

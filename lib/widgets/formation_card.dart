@@ -37,20 +37,24 @@ class FormationCard extends StatelessWidget {
                 fontSize: 16.0,
                 fontWeight: FontWeight.bold,
               ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
             const SizedBox(height: 4.0),
             Text(
               formation.title,
               style: const TextStyle(
                 fontSize: 14.0,
-                color: Colors.grey,
+                color: Color(0xff667085),
               ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
             const Spacer(),
             Center(
               child: OutlinedButton(
                 style: OutlinedButton.styleFrom(
-                  side: const BorderSide(color: Colors.purple),
+                  side: const BorderSide(color: Color(0xFF6C33DB)),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(30.0),
                   ),
@@ -58,7 +62,7 @@ class FormationCard extends StatelessWidget {
                 onPressed: onPressed,
                 child: const Text(
                   'Postuler',
-                  style: TextStyle(color: Colors.purple),
+                  style: TextStyle(color: Color(0xFF6C33DB)),
                 ),
               ),
             ),

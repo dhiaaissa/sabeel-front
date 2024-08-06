@@ -89,7 +89,7 @@ class JobOffersCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(12.0),
           boxShadow: [
             BoxShadow(
-              color: Colors.grey.withOpacity(0.3),
+              color: const Color(0xff667085).withOpacity(0.3),
               spreadRadius: 1,
               blurRadius: 5,
               offset: const Offset(0, 3),
@@ -126,8 +126,8 @@ class JobOffersCard extends StatelessWidget {
               const SizedBox(height: 4.0),
               Text(
                 duration,
-                style: TextStyle(
-                  color: Colors.grey[600],
+                style: const TextStyle(
+                  color: Color(0xff667085),
                   fontSize: 14.0,
                 ),
               ),

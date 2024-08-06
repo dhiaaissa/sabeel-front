@@ -13,10 +13,10 @@ class JobApplicationProgressPage extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.black),
+        iconTheme: const IconThemeData(color: Color(0xff111928)),
         title: const Text(
           "Appliquer maintenant",
-          style: TextStyle(color: Colors.black),
+          style: TextStyle(color: Color(0xff111928)),
         ),
       ),
       body: SingleChildScrollView(
@@ -45,14 +45,14 @@ class JobApplicationProgressPage extends StatelessWidget {
                     Text(
                       "${emploi.experience} - ${emploi.experience} - il y a ${emploi.experience}",
                       style: const TextStyle(
-                        color: Colors.grey,
+                        color: Color(0xff667085),
                       ),
                     ),
                   ],
                 ),
               ),
               const SizedBox(height: 16.0),
-              Divider(color: Colors.grey.shade300),
+              const Divider(color: Color(0xff667085)),
               const Text(
                 "Télécharger un CV",
                 style: TextStyle(
@@ -64,7 +64,7 @@ class JobApplicationProgressPage extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(16.0),
                 decoration: BoxDecoration(
-                  color: Colors.grey.shade200,
+                  color: const Color(0xff667085),
                   borderRadius: BorderRadius.circular(12.0),
                 ),
                 child: Row(
@@ -89,7 +89,7 @@ class JobApplicationProgressPage extends StatelessWidget {
               const SizedBox(height: 8.0),
               const Text(
                 "867 Kb . 14 Feb 2022 at 11:30 am",
-                style: TextStyle(color: Colors.grey),
+                style: TextStyle(color: Color(0xff667085)),
               ),
               const SizedBox(height: 16.0),
               const Text(

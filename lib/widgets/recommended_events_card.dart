@@ -52,7 +52,7 @@ class RecommendedEventsCard extends StatelessWidget {
                   child: const Text(
                     'Voir tout',
                     style: TextStyle(
-                      color: Colors.blue,
+                      color: Color(0xFF6C33DB),
                       fontSize: 16.0,
                       fontWeight: FontWeight.bold,
                     ),
