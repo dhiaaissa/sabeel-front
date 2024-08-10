@@ -110,7 +110,7 @@ class EmploiDetailPage extends StatelessWidget {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12.0),
                   image: const DecorationImage(
-                    image: AssetImage('assets/logoapp.png'), // Replace with your map image asset
+                    image: AssetImage('assets/map.png'), 
                     fit: BoxFit.cover,
                   ),
                 ),

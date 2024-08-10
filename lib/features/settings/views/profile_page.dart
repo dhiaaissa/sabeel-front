@@ -23,12 +23,12 @@ class _ProfilePageState extends State<ProfilePage> {
     return InputDecoration(
       labelText: labelText,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(30.0),
+        borderRadius: BorderRadius.circular(12.0),
         borderSide: BorderSide.none,
       ),
       filled: true,
-      fillColor: Colors.grey.shade200,
-      contentPadding: const EdgeInsets.symmetric(vertical: 15.0, horizontal: 20.0),
+      fillColor: Colors.grey.shade100,
+      contentPadding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 16.0),
       labelStyle: TextStyle(color: Colors.grey.shade700),
       suffixIcon: suffixIcon,
     );
@@ -37,7 +37,7 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-     appBar: AppBar(
+      appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
@@ -46,18 +46,11 @@ class _ProfilePageState extends State<ProfilePage> {
             Navigator.of(context).pop();
           },
         ),
-       title: const Center(
-          child: Text(
-            'Points',
-            style: TextStyle(color: Colors.black),
-          ),
-       ),
-            actions: [
-          // This is a hack to center the title correctly
-          Container(
-            width: 56, // Same as the leading width
-          ),
-        ],
+        title: const Text(
+          'Profile',
+          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+        ),
+        centerTitle: true,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
@@ -70,7 +63,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 child: Column(
                   children: [
                     const CircleAvatar(
-                      radius: 40.0,
+                      radius: 50.0,
                       backgroundImage: NetworkImage('https://via.placeholder.com/150'),
                     ),
                     const SizedBox(height: 10),
@@ -80,7 +73,7 @@ class _ProfilePageState extends State<ProfilePage> {
                       },
                       child: const Text(
                         'Modifier la photo de profil',
-                        style: TextStyle(color: Color(0xFF6C33DB),fontSize: 12.0,),
+                        style: TextStyle(color: Color(0xFF6C33DB), fontSize: 14.0),
                       ),
                     ),
                   ],
@@ -97,13 +90,21 @@ class _ProfilePageState extends State<ProfilePage> {
                 decoration: _inputDecoration("Nom d'utilisateur"),
               ),
               const SizedBox(height: 20),
-              const Text(
-                        'INFORMATIONS PROFESSIONNELLE',
-                        style: TextStyle(color: Color(0xFF6C33DB)),
-                      ),
+              Text(
+                'INFORMATIONS PERSONNELLES',
+                style: TextStyle(
+                  color: Colors.grey.shade700,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16.0,
+                ),
+              ),
+              const SizedBox(height: 10),
               TextFormField(
                 controller: _userIdController,
-                decoration: _inputDecoration('ID de l\'utilisateur', suffixIcon: const Icon(Icons.lock)),
+                decoration: _inputDecoration(
+                  'ID de l\'utilisateur',
+                  suffixIcon: const Icon(Icons.lock, color: Colors.deepPurple),
+                ),
               ),
               const SizedBox(height: 20),
               TextFormField(
@@ -149,14 +150,14 @@ class _ProfilePageState extends State<ProfilePage> {
                       },
                       child: Container(
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(30.0),
-                          color: _gender == 'Homme' ? Colors.deepPurple.shade100 : Colors.grey.shade200,
+                          borderRadius: BorderRadius.circular(12.0),
+                          color: _gender == 'Homme' ? Colors.deepPurple.shade100 : Colors.grey.shade100,
                           border: Border.all(
                             color: _gender == 'Homme' ? Colors.deepPurple : Colors.transparent,
                             width: 2,
                           ),
                         ),
-                        padding: const EdgeInsets.symmetric(vertical: 8.0),
+                        padding: const EdgeInsets.symmetric(vertical: 12.0),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -187,14 +188,14 @@ class _ProfilePageState extends State<ProfilePage> {
                       },
                       child: Container(
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(30.0),
-                          color: _gender == 'Femme' ? Colors.deepPurple.shade100 : Colors.grey.shade200,
+                          borderRadius: BorderRadius.circular(12.0),
+                          color: _gender == 'Femme' ? Colors.deepPurple.shade100 : Colors.grey.shade100,
                           border: Border.all(
                             color: _gender == 'Femme' ? Colors.deepPurple : Colors.transparent,
                             width: 2,
                           ),
                         ),
-                        padding: const EdgeInsets.symmetric(vertical: 8.0),
+                        padding: const EdgeInsets.symmetric(vertical: 12.0),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -218,10 +219,15 @@ class _ProfilePageState extends State<ProfilePage> {
                 ],
               ),
               const SizedBox(height: 20),
-              const Text(
-                        'INFORMATIONS PROFESSIONNELLE',
-                        style: TextStyle(color: Color(0xffa0a4b0),fontSize: 15.0),
-                      ),
+              Text(
+                'INFORMATIONS PROFESSIONNELLE',
+                style: TextStyle(
+                  color: Colors.grey.shade700,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16.0,
+                ),
+              ),
+              const SizedBox(height: 10),
               TextFormField(
                 controller: _degreeController,
                 decoration: _inputDecoration(
@@ -232,33 +238,37 @@ class _ProfilePageState extends State<ProfilePage> {
                         _degreeController.clear();
                       });
                     },
-                    child: const Icon(Icons.clear),
+                    child: const Icon(Icons.clear, color: Colors.deepPurple),
                   ),
                 ),
               ),
               const SizedBox(height: 20),
-              Center(
+              GestureDetector(
+                onTap: () {
+                  // Handle file upload action
+                },
                 child: Container(
                   width: double.infinity,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(30.0),
-                    color: Colors.grey.shade200,
+                    borderRadius: BorderRadius.circular(12.0),
+                    color: Colors.grey.shade100,
+                    border: Border.all(color: Colors.deepPurple.shade100),
                   ),
                   padding: const EdgeInsets.all(16.0),
-                  child: const Column(
+                  child: Column(
                     children: [
                       Icon(
                         Icons.upload_file,
                         color: Colors.deepPurple,
                         size: 40.0,
                       ),
-                      SizedBox(height: 10),
+                      const SizedBox(height: 10),
                       Text(
                         'Cliquez pour télécharger',
                         style: TextStyle(color: Colors.deepPurple, fontWeight: FontWeight.bold),
                       ),
-                      SizedBox(height: 5),
-                      Text(
+                      const SizedBox(height: 5),
+                      const Text(
                         'Fichiers PDF, Png ou Jpg, chacun jusqu\'à 5 Mo',
                         textAlign: TextAlign.center,
                         style: TextStyle(color: Colors.grey),
@@ -273,45 +283,26 @@ class _ProfilePageState extends State<ProfilePage> {
                 maxLines: 5,
                 decoration: _inputDecoration('Parlez nous de votre expérience'),
               ),
-              const SizedBox(height: 20),
-              Center(
+              const SizedBox(height: 30),
+              SizedBox(
+                width: double.infinity,
                 child: ElevatedButton(
                   onPressed: () {
                     // Handle save action
                   },
                   style: ElevatedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 16.0),
                     backgroundColor: Colors.deepPurple,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(30.0),
-                    ),
-                    padding: const EdgeInsets.symmetric(horizontal: 40.0, vertical: 15.0),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.0)),
                   ),
-                  child: const Text('Sauvegarder'),
+                  child: const Text(
+                    'Sauvegarder',
+                    style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
+                  ),
                 ),
               ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class SectionHeader extends StatelessWidget {
-  final String title;
-
-  const SectionHeader({Key? key, required this.title}) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10.0),
-      child: Text(
-        title,
-        style: const TextStyle(
-          fontSize: 16.0,
-          fontWeight: FontWeight.bold,
-          color: Colors.deepPurple,
         ),
       ),
     );

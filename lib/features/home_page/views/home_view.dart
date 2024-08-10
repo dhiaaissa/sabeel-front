@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sabeel/features/mission/views/mission_page.dart';
 import 'package:sabeel/features/programme/programme_screen.dart';
 import 'package:sabeel/features/settings/views/settings_page.dart';
 
@@ -22,15 +23,17 @@ class _HomePageState extends State<HomePage> {
   final List<Widget> _pages = [
     const HomeContent(),
     const ProgrammeScreen(),
-    const Center(child: Text('Mission content goes here')),
+    MissionPage(),
     const SettingsPage(),
   ];
 
-  void _onBottomNavTap(int index) {
+void _onBottomNavTap(int index) {
+  if (index >= 0 && index < _pages.length) {
     setState(() {
       _currentIndex = index;
     });
   }
+}
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +46,9 @@ class _HomePageState extends State<HomePage> {
                       ? 'Programme'
                       : _currentIndex == 2
                           ? 'Mission'
-                          : 'Paramètres'),
+                         : _currentIndex == 3
+                         ? 'Parametre'
+                         :" "),
               backgroundColor: const Color(0xFF6E63A9),
               shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.vertical(
