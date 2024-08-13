@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sabeel/routes/route_manager.dart';
+import 'package:sabeel/features/auth/views/reset_pasword_screen.dart';
 
 class VerificationPage extends StatefulWidget {
   const VerificationPage({Key? key}) : super(key: key);
@@ -13,32 +13,54 @@ class _VerificationPageState extends State<VerificationPage> {
   final TextEditingController _codeController2 = TextEditingController();
   final TextEditingController _codeController3 = TextEditingController();
   final TextEditingController _codeController4 = TextEditingController();
+  final TextEditingController _codeController5 = TextEditingController();
+  final TextEditingController _codeController6 = TextEditingController();
+
+  @override
+  void dispose() {
+    _codeController1.dispose();
+    _codeController2.dispose();
+    _codeController3.dispose();
+    _codeController4.dispose();
+    _codeController5.dispose();
+    _codeController6.dispose();
+    super.dispose();
+  }
 
   InputDecoration _inputDecoration() {
     return InputDecoration(
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(20.0),
         borderSide: const BorderSide(
-          color: Colors.deepPurple, // Change the color to deep purple
+          color: Colors.deepPurple,
         ),
       ),
       filled: true,
-      fillColor: Colors.white, // Change the fill color to white
+      fillColor: Colors.white,
       counterText: '',
       contentPadding: const EdgeInsets.symmetric(vertical: 15.0, horizontal: 10.0),
     );
   }
 
   void _verifyCode() {
-    String code = _codeController1.text + _codeController2.text + _codeController3.text + _codeController4.text;
-    if (code == '1111') {
-      Navigator.pushNamed(context, RouteManager.success);
-    } else if (code == '0000') {
-      Navigator.pushNamed(context, RouteManager.failure);
+    String code = _codeController1.text +
+        _codeController2.text +
+        _codeController3.text +
+        _codeController4.text +
+        _codeController5.text +
+        _codeController6.text;
+
+    if (code.length == 6) {
+      // Directly navigate to the ResetPasswordPage with the entered code
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => ResetPasswordPage(verificationCode: code),
+        ),
+      );
     } else {
-      // Handle invalid code case if needed
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Invalid code, please try again.')),
+        const SnackBar(content: Text('Please enter the 6-digit code.')),
       );
     }
   }
@@ -91,7 +113,7 @@ class _VerificationPageState extends State<VerificationPage> {
                     children: [
                       Flexible(
                         child: SizedBox(
-                          width: 60,
+                          width: 50,
                           height: 60,
                           child: TextField(
                             controller: _codeController1,
@@ -105,7 +127,7 @@ class _VerificationPageState extends State<VerificationPage> {
                       const SizedBox(width: 10),
                       Flexible(
                         child: SizedBox(
-                          width: 60,
+                          width: 50,
                           height: 60,
                           child: TextField(
                             controller: _codeController2,
@@ -119,7 +141,7 @@ class _VerificationPageState extends State<VerificationPage> {
                       const SizedBox(width: 10),
                       Flexible(
                         child: SizedBox(
-                          width: 60,
+                          width: 50,
                           height: 60,
                           child: TextField(
                             controller: _codeController3,
@@ -133,10 +155,38 @@ class _VerificationPageState extends State<VerificationPage> {
                       const SizedBox(width: 10),
                       Flexible(
                         child: SizedBox(
-                          width: 60,
+                          width: 50,
                           height: 60,
                           child: TextField(
                             controller: _codeController4,
+                            decoration: _inputDecoration(),
+                            textAlign: TextAlign.center,
+                            keyboardType: TextInputType.number,
+                            maxLength: 1,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Flexible(
+                        child: SizedBox(
+                          width: 50,
+                          height: 60,
+                          child: TextField(
+                            controller: _codeController5,
+                            decoration: _inputDecoration(),
+                            textAlign: TextAlign.center,
+                            keyboardType: TextInputType.number,
+                            maxLength: 1,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Flexible(
+                        child: SizedBox(
+                          width: 50,
+                          height: 60,
+                          child: TextField(
+                            controller: _codeController6,
                             decoration: _inputDecoration(),
                             textAlign: TextAlign.center,
                             keyboardType: TextInputType.number,
@@ -153,18 +203,13 @@ class _VerificationPageState extends State<VerificationPage> {
                       onPressed: _verifyCode,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFF8A56AC),
-                        padding: const EdgeInsets.symmetric(
-                          vertical: 15,
-                        ),
+                        padding: const EdgeInsets.symmetric(vertical: 15),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(30.0),
                         ),
                         textStyle: const TextStyle(fontSize: 16),
                       ),
-                      child: const Text(
-                        'Vérifier',
-                        style: TextStyle(color: Colors.white),
-                      ),
+                      child: const Text('Vérifier', style: TextStyle(color: Colors.white)),
                     ),
                   ),
                   const SizedBox(height: 20),

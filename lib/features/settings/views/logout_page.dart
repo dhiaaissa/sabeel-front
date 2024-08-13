@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:sabeel/features/auth/view_models/auth_provider.dart';
 import 'package:sabeel/routes/route_manager.dart';
 
 class LogoutDialog extends StatelessWidget {
@@ -58,10 +60,15 @@ class LogoutDialog extends StatelessWidget {
                   ),
                 ),
                 ElevatedButton(
-                  onPressed: () {
+                  onPressed: () async {
                     // Handle logout action
+                    await Provider.of<AuthProvider>(context, listen: false).clearUserData();
                     Navigator.of(context).pop(); // Close the dialog
-                    Navigator.pushNamedAndRemoveUntil(context, RouteManager.signin, (route) => false);
+                    Navigator.pushNamedAndRemoveUntil(
+                      context,
+                      RouteManager.signin,
+                      (route) => false,
+                    );
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.deepPurple,
@@ -69,7 +76,10 @@ class LogoutDialog extends StatelessWidget {
                       borderRadius: BorderRadius.circular(20.0),
                     ),
                   ),
-                  child: const Text('Déconnexion',style: TextStyle(color: Colors.white),),
+                  child: const Text(
+                    'Déconnexion',
+                    style: TextStyle(color: Colors.white),
+                  ),
                 ),
               ],
             ),

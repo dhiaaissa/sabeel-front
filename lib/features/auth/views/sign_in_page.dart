@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:sabeel/features/auth/view_models/auth_provider.dart';
 import 'package:sabeel/routes/route_manager.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SignInPage extends StatefulWidget {
   const SignInPage({Key? key}) : super(key: key);
@@ -9,8 +12,37 @@ class SignInPage extends StatefulWidget {
 }
 
 class _SignInPageState extends State<SignInPage> {
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
   bool _isChecked = false;
   bool _obscureText = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadUserData();
+  }
+
+  void _loadUserData() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final savedEmail = prefs.getString('email');
+    final savedPassword = prefs.getString('password');
+
+    if (savedEmail != null && savedPassword != null) {
+      setState(() {
+        _emailController.text = savedEmail;
+        _passwordController.text = savedPassword;
+        _isChecked = true; // Automatically check the "Remember Me" box
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
 
   InputDecoration _inputDecoration(String labelText) {
     return InputDecoration(
@@ -24,6 +56,32 @@ class _SignInPageState extends State<SignInPage> {
       contentPadding: const EdgeInsets.symmetric(vertical: 15.0, horizontal: 20.0),
       labelStyle: TextStyle(color: Colors.grey.shade700),
     );
+  }
+
+  void _handleLogin() async {
+    final String email = _emailController.text.trim();
+    final String password = _passwordController.text.trim();
+
+    if (email.isNotEmpty && password.isNotEmpty) {
+      await Provider.of<AuthProvider>(context, listen: false).login(email, password, _isChecked);
+
+      final authResponse = Provider.of<AuthProvider>(context, listen: false).authResponse;
+
+      if (authResponse != null && authResponse.error == null) {
+        // Navigate to home if login is successful
+        Navigator.pushNamed(context, '/home');
+      } else {
+        // Show error message
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(authResponse?.error ?? 'Login failed')),
+        );
+      }
+    } else {
+      // Show validation error
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please enter email and password')),
+      );
+    }
   }
 
   @override
@@ -83,10 +141,13 @@ class _SignInPageState extends State<SignInPage> {
                     child: Column(
                       children: [
                         TextField(
+                          controller: _emailController,
                           decoration: _inputDecoration('Entrer votre Email'),
+                          keyboardType: TextInputType.emailAddress,
                         ),
                         const SizedBox(height: 10),
                         TextField(
+                          controller: _passwordController,
                           obscureText: _obscureText,
                           decoration: _inputDecoration('Tapez votre mot de passe').copyWith(
                             suffixIcon: IconButton(
@@ -107,7 +168,7 @@ class _SignInPageState extends State<SignInPage> {
                           alignment: Alignment.centerRight,
                           child: TextButton(
                             onPressed: () {
-                          Navigator.pushNamed(context, RouteManager.forgetpass);
+                              Navigator.pushNamed(context, RouteManager.forgetpass);
                             },
                             child: const Text(
                               'Mot de passe oublié?',
@@ -134,23 +195,19 @@ class _SignInPageState extends State<SignInPage> {
                         SizedBox(
                           width: double.infinity,
                           child: ElevatedButton(
-                            onPressed: () {
-                              Navigator.pushNamed(context, '/home');
-                            },
+                            onPressed: _handleLogin,
                             style: ElevatedButton.styleFrom(
                               backgroundColor: const Color(0xFF8A56AC),
-                              padding: const EdgeInsets.symmetric(
-                                vertical: 15,
-                              ),
+                              padding: const EdgeInsets.symmetric(vertical: 15),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(30.0),
                               ),
                               textStyle: const TextStyle(fontSize: 16),
                             ),
-                            child: const Text('Vérifier',
-                                 style: TextStyle(
-                                  color: Colors.white,
-                                 ), ),
+                            child: const Text(
+                              'Vérifier',
+                              style: TextStyle(color: Colors.white),
+                            ),
                           ),
                         ),
                       ],
@@ -162,17 +219,16 @@ class _SignInPageState extends State<SignInPage> {
                     style: TextStyle(color: Colors.black),
                   ),
                   const SizedBox(height: 10),
-                Row(
+                  Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Flexible(
                         child: IconButton(
-                          icon:   const Image(
-              image:
-                  AssetImage('assets/facebook.png'), // Update with the new image
-              width: 80.0, // Adjust size as needed
-              height: 80.0,
-            ),
+                          icon: const Image(
+                            image: AssetImage('assets/facebook.png'),
+                            width: 80.0,
+                            height: 80.0,
+                          ),
                           onPressed: () {},
                           iconSize: 30,
                         ),
@@ -180,12 +236,11 @@ class _SignInPageState extends State<SignInPage> {
                       const SizedBox(width: 20),
                       Flexible(
                         child: IconButton(
-                              icon:   const Image(
-              image:
-                  AssetImage('assets/google.png'), // Update with the new image
-              width: 70.0, // Adjust size as needed
-              height: 70.0,
-            ),
+                          icon: const Image(
+                            image: AssetImage('assets/google.png'),
+                            width: 70.0,
+                            height: 70.0,
+                          ),
                           onPressed: () {},
                           iconSize: 30,
                         ),
@@ -195,8 +250,7 @@ class _SignInPageState extends State<SignInPage> {
                   const SizedBox(height: 20),
                   TextButton(
                     onPressed: () {
-                       Navigator.pushNamed(context, '/signup');
-
+                      Navigator.pushNamed(context, '/signup');
                     },
                     child: const Text(
                       'Vous n\'avez pas de compte? Inscrivez-vous',

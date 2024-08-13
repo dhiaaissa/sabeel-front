@@ -1,0 +1,168 @@
+import 'dart:async';
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import 'package:sabeel/features/auth/model/auth_response.dart';
+import 'dart:io';
+import 'package:sabeel/features/auth/model/sign_up_dto.dart';
+
+class AuthService {
+  final String baseUrl = 'http://10.0.2.2:8080/auth'; 
+
+  Future<AuthResponse> register(SignUpDto signUpDto) async {
+    try {
+      final response = await http.post(
+        Uri.parse('$baseUrl/register'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode(signUpDto.toJson()),
+      ).timeout(const Duration(seconds: 10)); 
+
+      if (response.statusCode == 200) {
+        return AuthResponse.fromJson(jsonDecode(response.body));
+      } else {
+        return AuthResponse(error: 'Failed to register: ${response.statusCode}');
+      }
+    } on SocketException {
+      return AuthResponse(error: 'Network error. Please check your connection.');
+    } on TimeoutException {
+      return AuthResponse(error: 'Request timed out. Please try again.');
+    } catch (e) {
+      return AuthResponse(error: 'An error occurred: $e');
+    }
+  }
+
+  Future<AuthResponse> login(String email, String password) async {
+    try {
+      final response = await http.post(
+        Uri.parse('$baseUrl/login'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'email': email,
+          'password': password,
+        }),
+      ).timeout(const Duration(seconds: 10)); 
+
+      if (response.statusCode == 200) {
+        return AuthResponse.fromJson(jsonDecode(response.body));
+      } else {
+        return AuthResponse(error: 'Failed to login: ${response.statusCode}');
+      }
+    } on SocketException {
+      return AuthResponse(error: 'Network error. Please check your connection.');
+    } on TimeoutException {
+      return AuthResponse(error: 'Request timed out. Please try again.');
+    } catch (e) {
+      return AuthResponse(error: 'An error occurred: $e');
+    }
+  }
+
+Future<AuthResponse> activateAccount(String code) async {
+  try {
+    final response = await http.post(
+      Uri.parse('$baseUrl/activate-account/$code'),
+    ).timeout(const Duration(seconds: 10));
+
+    if (response.statusCode == 200) {
+      if (response.body.isNotEmpty) {
+        return AuthResponse.fromJson(jsonDecode(response.body));
+      } else {
+        return AuthResponse(
+          status: "success",
+          message: "Account activated successfully",
+        );
+      }
+    } else {
+      return AuthResponse(error: 'Failed to activate account: ${response.statusCode}');
+    }
+  } on SocketException {
+    return AuthResponse(error: 'Network error. Please check your connection.');
+  } on TimeoutException {
+    return AuthResponse(error: 'Request timed out. Please try again.');
+  } catch (e) {
+    return AuthResponse(error: 'An error occurred: $e');
+  }
+}
+
+Future<AuthResponse> sendResetPasswordCode(String email) async {
+  try {
+    final response = await http.post(
+      Uri.parse('$baseUrl/send-reset-password-code?email=$email'),
+    ).timeout(const Duration(seconds: 10));
+
+    print('Response status: ${response.statusCode}');
+    print('Response body: ${response.body}');
+
+    if (response.statusCode == 200) {
+      // Check if the response body is empty or not valid JSON
+      if (response.body.isNotEmpty) {
+        return AuthResponse.fromJson(jsonDecode(response.body));
+      } else {
+        // Return a success response with a default message if the body is empty
+        return AuthResponse(status: "success", message: "Reset password email sent successfully.");
+      }
+    } else {
+      return AuthResponse(error: 'Failed to send reset password code: ${response.statusCode}');
+    }
+  } on SocketException {
+    return AuthResponse(error: 'Network error. Please check your connection.');
+  } on TimeoutException {
+    return AuthResponse(error: 'Request timed out. Please try again.');
+  } catch (e) {
+    return AuthResponse(error: 'An error occurred: $e');
+  }
+}
+
+Future<AuthResponse> resetPassword(String code, String password, String confirmPassword) async {
+    try {
+      final response = await http.post(
+        Uri.parse('$baseUrl/reset-password'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'code': code,
+          'password': password,
+          'confirmPassword': confirmPassword,
+        }),
+      ).timeout(const Duration(seconds: 10));
+
+      if (response.statusCode == 200) {
+        return AuthResponse(status: "success", message: "Password reset successfully.");
+      } else {
+        return AuthResponse(error: 'Failed to reset password: ${response.statusCode}');
+      }
+    } on SocketException {
+      return AuthResponse(error: 'Network error. Please check your connection.');
+    } on TimeoutException {
+      return AuthResponse(error: 'Request timed out. Please try again.');
+    } catch (e) {
+      return AuthResponse(error: 'An error occurred: $e');
+    }
+  }
+
+  Future<AuthResponse> changePassword(String oldPassword, String newPassword, String confirmPassword) async {
+    try {
+      final response = await http.post(
+        Uri.parse('$baseUrl/change-password'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'oldPassword': oldPassword,
+          'newPassword': newPassword,
+          'confirmPassword': confirmPassword,
+        }),
+      ).timeout(const Duration(seconds: 10));
+
+      if (response.statusCode == 200) {
+        return AuthResponse(status: "success", message: "Password changed successfully.");
+      } else {
+        return AuthResponse(error: 'Failed to change password: ${response.statusCode}');
+      }
+    } on SocketException {
+      return AuthResponse(error: 'Network error. Please check your connection.');
+    } on TimeoutException {
+      return AuthResponse(error: 'Request timed out. Please try again.');
+    } catch (e) {
+      return AuthResponse(error: 'An error occurred: $e');
+    }
+  }
+
+
+}
+
