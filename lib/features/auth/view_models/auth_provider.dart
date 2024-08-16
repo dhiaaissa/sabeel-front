@@ -1,13 +1,20 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sabeel/services/auth_service.dart';
 import '../model/sign_up_dto.dart';
 import '../model/auth_response.dart';
+import 'package:http/http.dart' as http;
+
 
 class AuthProvider with ChangeNotifier {
   final AuthService _authService = AuthService();
   bool _isLoading = false;
   AuthResponse? _authResponse;
+    final GoogleSignIn _googleSignIn = GoogleSignIn(); // Initialize GoogleSignIn
+
 
   bool get isLoading => _isLoading;
   AuthResponse? get authResponse => _authResponse;
@@ -150,4 +157,36 @@ class AuthProvider with ChangeNotifier {
   }
 
 
+
+  Future<void> signInWithGoogle() async {
+    _isLoading = true;
+    notifyListeners();
+
+    try {
+      final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
+
+      if (googleUser != null) {
+        final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
+
+        final response = await http.post(
+          Uri.parse('http://10.0.2.2:8080/oauth2/authorization/google'), // Update with your backend URL
+          headers: {'Authorization': 'Bearer ${googleAuth.idToken}'},
+        );
+
+        if (response.statusCode == 200) {
+          _authResponse = AuthResponse.fromJson(jsonDecode(response.body));
+          // Save user data, token etc., if required
+        } else {
+          _authResponse = AuthResponse(error: 'Failed to sign in with Google: ${response.statusCode}');
+        }
+      }
+    } catch (error) {
+      _authResponse = AuthResponse(error: error.toString());
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
 }
+
+

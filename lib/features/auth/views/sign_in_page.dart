@@ -35,6 +35,24 @@ class _SignInPageState extends State<SignInPage> {
         _isChecked = true; // Automatically check the "Remember Me" box
       });
     }
+
+
+  }
+
+   void _handleGoogleSignIn() async {
+    await Provider.of<AuthProvider>(context, listen: false).signInWithGoogle();
+
+    final authResponse = Provider.of<AuthProvider>(context, listen: false).authResponse;
+
+    if (authResponse != null && authResponse.error == null) {
+      // Navigate to home if login is successful
+      Navigator.pushNamed(context, '/home');
+    } else {
+      // Show error message
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(authResponse?.error ?? 'Google Sign-In failed')),
+      );
+    }
   }
 
   @override
@@ -241,7 +259,7 @@ class _SignInPageState extends State<SignInPage> {
                             width: 70.0,
                             height: 70.0,
                           ),
-                          onPressed: () {},
+                           onPressed: _handleGoogleSignIn,
                           iconSize: 30,
                         ),
                       ),
