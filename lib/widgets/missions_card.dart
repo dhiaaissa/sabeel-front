@@ -41,7 +41,7 @@ class MissionsCard extends StatelessWidget {
               padding: const EdgeInsets.all(16.0),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFFD6CFFF), Color(0xFFB8ACFF)],
+                   colors: [Color(0xFFAD8EE9), Color.fromARGB(255, 240, 239, 240)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
@@ -55,8 +55,8 @@ class MissionsCard extends StatelessWidget {
                     child: Text(
                       'Complete Missions to Get Points',
                       style: TextStyle(
-                        color: Colors.purple,
-                        fontSize: 18.0,
+                       color: Color(0xFF6C33DB),
+                        fontSize: 16.0,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -107,7 +107,7 @@ class MissionsCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(12.0),
           boxShadow: [
             BoxShadow(
-              color: Colors.grey.withOpacity(0.3),
+              color: const Color(0xff667085).withOpacity(0.3),
               spreadRadius: 2,
               blurRadius: 5,
               offset: const Offset(0, 3),

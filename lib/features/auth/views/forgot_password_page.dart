@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:sabeel/routes/route_manager.dart';
+import 'package:sabeel/features/auth/view_models/auth_provider.dart';
 
 class ForgotPasswordPage extends StatefulWidget {
   const ForgotPasswordPage({Key? key}) : super(key: key);
@@ -10,6 +12,12 @@ class ForgotPasswordPage extends StatefulWidget {
 
 class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
   final TextEditingController _emailController = TextEditingController();
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    super.dispose();
+  }
 
   InputDecoration _inputDecoration(String labelText) {
     return InputDecoration(
@@ -25,8 +33,34 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
     );
   }
 
+  Future<void> _sendResetPasswordCode() async {
+    final email = _emailController.text.trim();
+
+    if (email.isNotEmpty) {
+      await Provider.of<AuthProvider>(context, listen: false).sendResetPasswordCode(email);
+
+      final authResponse = Provider.of<AuthProvider>(context, listen: false).authResponse;
+
+      if (authResponse != null && authResponse.error == null) {
+        // Navigate to the verification page
+        Navigator.pushNamed(context, RouteManager.verification);
+      } else {
+        // Show error message
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(authResponse?.error ?? 'Failed to send reset password code.')),
+        );
+      }
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please enter your email address.')),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final isLoading = Provider.of<AuthProvider>(context).isLoading;
+
     return Scaffold(
       backgroundColor: Colors.white,
       body: Column(
@@ -40,8 +74,8 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
               ),
             ),
             padding: const EdgeInsets.all(32.0),
-            child: Column(
-              children: const [
+            child: const Column(
+              children: [
                 SizedBox(height: 60),
                 Text(
                   'Mot de passe oublié?',
@@ -71,29 +105,24 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                   TextField(
                     controller: _emailController,
                     decoration: _inputDecoration("Entrer votre Email"),
+                    keyboardType: TextInputType.emailAddress,
                   ),
                   const SizedBox(height: 20),
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
-                      onPressed: () {
-                      Navigator.pushNamed(context, RouteManager.verification);
-
-                      },
+                      onPressed: isLoading ? null : _sendResetPasswordCode,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFF8A56AC),
-                        padding: const EdgeInsets.symmetric(
-                          vertical: 15,
-                        ),
+                        padding: const EdgeInsets.symmetric(vertical: 15),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(30.0),
                         ),
                         textStyle: const TextStyle(fontSize: 16),
                       ),
-                      child: const Text(
-                        'Envoyer le code',
-                        style: TextStyle(color: Colors.white),
-                      ),
+                      child: isLoading
+                          ? const CircularProgressIndicator(color: Colors.white)
+                          : const Text('Envoyer le code', style: TextStyle(color: Colors.white)),
                     ),
                   ),
                   const SizedBox(height: 20),

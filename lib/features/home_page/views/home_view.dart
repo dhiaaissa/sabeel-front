@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:sabeel/features/mission/views/mission_page.dart';
 import 'package:sabeel/features/programme/programme_screen.dart';
+import 'package:sabeel/features/settings/views/settings_page.dart';
+
 import 'package:sabeel/widgets/bottom_nav_bar.dart';
 import 'package:sabeel/widgets/daily_checkin_card.dart';
 import 'package:sabeel/widgets/job_offers_card.dart';
@@ -20,38 +23,61 @@ class _HomePageState extends State<HomePage> {
   final List<Widget> _pages = [
     const HomeContent(),
     const ProgrammeScreen(),
-    const Center(child: Text('Mission content goes here')),
-    const Center(child: Text('Paramètres content goes here')),
+    MissionPage(),
+    const SettingsPage(),
   ];
 
   void _onBottomNavTap(int index) {
-    setState(() {
-      _currentIndex = index;
-    });
+    if (index >= 0 && index < _pages.length) {
+      setState(() {
+        _currentIndex = index;
+      });
+    }
+  }
+
+  Future<bool> _onWillPop() async {
+    if (_currentIndex == 0) {
+      // If on the home page, do nothing or exit the app
+      return false; // Prevent navigating back
+    } else {
+      // Otherwise, navigate to the home tab
+      setState(() {
+        _currentIndex = 0;
+      });
+      return false; // Prevent navigating back to sign-in
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(_currentIndex == 0
-            ? 'Bonjour, Marissa Edward'
-            : _currentIndex == 1
-                ? 'Programme'
-                : _currentIndex == 2
-                    ? 'Mission'
-                    : 'Paramètres'),
-        backgroundColor: const Color(0xFF6E63A9),
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(
-            bottom: Radius.circular(20.0),
-          ),
+    return PopScope(
+      canPop: false,
+      child: Scaffold(
+        appBar: _currentIndex == 0 || _currentIndex == 1 || _currentIndex == 2 || _currentIndex == 3
+            ? AppBar(
+                automaticallyImplyLeading: false, // Remove the back button
+                title: Text(_currentIndex == 0
+                    ? 'Bonjour, Marissa Edward'
+                    : _currentIndex == 1
+                        ? 'Programme'
+                        : _currentIndex == 2
+                            ? 'Mission'
+                           : _currentIndex == 3
+                           ? 'Parametre'
+                           :" "),
+                backgroundColor: const Color(0xFF6E63A9),
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.vertical(
+                    bottom: Radius.circular(20.0),
+                  ),
+                ),
+              )
+            : null,
+        body: _pages[_currentIndex],
+        bottomNavigationBar: BottomNavBar(
+          currentIndex: _currentIndex,
+          onTap: _onBottomNavTap,
         ),
-      ),
-      body: _pages[_currentIndex],
-      bottomNavigationBar: BottomNavBar(
-        currentIndex: _currentIndex,
-        onTap: _onBottomNavTap,
       ),
     );
   }

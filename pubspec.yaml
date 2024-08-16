@@ -36,6 +36,10 @@ dependencies:
   cupertino_icons: ^1.0.2
   fvm: ^2.4.1
   google_fonts: ^4.0.3
+  http: ^1.2.2
+  provider: ^6.1.2
+  shared_preferences: ^2.3.1
+  google_sign_in: ^6.2.1
 
 dev_dependencies:
   flutter_test:
@@ -63,6 +67,7 @@ flutter:
     - assets/logoapp.png
     - assets/facebook.png
     - assets/google.png
+    - assets/map.png
 
 
   # An image asset can refer to one or more resolution-specific "variants", see

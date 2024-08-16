@@ -1,0 +1,206 @@
+import 'package:flutter/material.dart';
+import 'package:sabeel/features/mission/models/mission_model.dart';
+import 'package:sabeel/features/mission/views/mission_detail.dart';
+import '../view_models/mission_view_model.dart';
+
+class MissionPage extends StatelessWidget {
+  final MissionViewModel viewModel = MissionViewModel();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Container(
+        child: Column(
+          children: [
+            SizedBox(height: 20),
+            Expanded(
+              child: Container(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Missions actuelles',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      SizedBox(height: 10),
+                      Row(
+                        children: viewModel.currentMissions
+                            .map((mission) => Expanded(
+                                  child: MissionCard(mission: mission),
+                                ))
+                            .toList(),
+                      ),
+                      SizedBox(height: 20),
+                      Text(
+                        'Missions disponibles',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      SizedBox(height: 10),
+                      Expanded(
+                        child: GridView.builder(
+                          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            mainAxisSpacing: 10,
+                            crossAxisSpacing: 10,
+                            childAspectRatio: 1.2, // Further adjust for more vertical space
+                          ),
+                          itemCount: viewModel.availableMissions.length,
+                          itemBuilder: (context, index) {
+                            return AvailableMissionCard(
+                                mission: viewModel.availableMissions[index]);
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class MissionCard extends StatelessWidget {
+  final Mission mission;
+
+  const MissionCard({required this.mission});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(15),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black12,
+            blurRadius: 5,
+            offset: Offset(0, 5),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          
+          Text(
+            'Get 500 points',
+             style: const TextStyle(
+                    color: Colors.orange,
+                    fontWeight: FontWeight.bold,
+                  ),
+          ),
+          SizedBox(height: 8),
+          Text(
+            mission.title,
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              fontSize: 14, // Reduced font size for better fit
+            ),
+          ),
+          SizedBox(height: 10),
+          LinearProgressIndicator(
+            value: mission.progress / mission.total,
+            backgroundColor: Colors.grey[300],
+            valueColor: AlwaysStoppedAnimation<Color>(Colors.purple),
+          ),
+          SizedBox(height: 5),
+          Text('${mission.progress} of ${mission.total}'),
+        ],
+      ),
+    );
+  }
+}
+
+class AvailableMissionCard extends StatelessWidget {
+  final Mission mission;
+
+  const AvailableMissionCard({required this.mission});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(8.0),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12.0),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xff667085).withOpacity(0.3),
+            spreadRadius: 2,
+            blurRadius: 5,
+            offset: const Offset(0, 3),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(vertical: 2.0, horizontal: 4.0),
+            decoration: BoxDecoration(
+              color: Colors.orange[100],
+              borderRadius: BorderRadius.circular(8.0),
+            ),
+            child: Text(
+              'Get 500 points',
+               style: const TextStyle(
+                    color: Colors.orange,
+                    fontWeight: FontWeight.bold,
+                  ),
+            )
+          ),
+          const SizedBox(height: 4.0),
+          Text(
+            mission.title,
+            style: const TextStyle(
+              fontSize: 13.0, 
+              fontWeight: FontWeight.bold,
+            ),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+              const Spacer(),
+              Center(
+                child: OutlinedButton(
+                  style: OutlinedButton.styleFrom(
+                    side: const BorderSide(color: Colors.purple),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(30.0),
+                    ),
+                  ),
+                       onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => MissionDetailPage(mission: mission),
+                  ),
+                );
+              },
+                  child: const Text(
+                    'Join Mission',
+                    style: TextStyle(color: Colors.purple),
+                  ),
+                ),
+              ),
+        ],
+      ),
+    );
+  }
+}

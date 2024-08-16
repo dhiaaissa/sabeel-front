@@ -30,10 +30,10 @@ class TicketDetailPage extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.black),
+        iconTheme: const IconThemeData(color: Color(0xff111928)),
         title: const Text(
           "Billet",
-          style: TextStyle(color: Colors.black),
+          style: TextStyle(color: Color(0xff111928)),
         ),
       ),
       body: Padding(
@@ -57,7 +57,7 @@ class TicketDetailPage extends StatelessWidget {
                             style: const TextStyle(fontSize: 18.0, fontWeight: FontWeight.bold),
                           ),
                           const SizedBox(height: 4.0),
-                          const Text('Présentez votre billet à l\'entrée', style: TextStyle(color: Colors.grey)),
+                          const Text('Présentez votre billet à l\'entrée', style: TextStyle(color: Color(0xff667085))),
                         ],
                       ),
                     ),

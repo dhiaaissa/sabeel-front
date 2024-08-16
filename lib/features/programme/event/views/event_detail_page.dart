@@ -13,10 +13,10 @@ class EventDetailPage extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.black),
+        iconTheme: const IconThemeData(color: Color(0xff111928)),
         title: const Text(
           "Détails de l'évènement",
-          style: TextStyle(color: Colors.black),
+          style: TextStyle(color: Color(0xff111928)),
         ),
       ),
       body: SingleChildScrollView(
@@ -34,7 +34,7 @@ class EventDetailPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Divider(color: Colors.grey.shade300),
+                  const Divider(color: Color(0xff667085)),
                   const Text(
                     "Titre de l'évènement",
                     style: TextStyle(
@@ -50,7 +50,7 @@ class EventDetailPage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 16.0),
-                  Divider(color: Colors.grey.shade300),
+                  const Divider(color: Color(0xff667085)),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -95,7 +95,7 @@ class EventDetailPage extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 16.0),
-                  Divider(color: Colors.grey.shade300),
+                  const Divider(color: Color(0xff667085)),
                   const Text(
                     'Description',
                     style: TextStyle(

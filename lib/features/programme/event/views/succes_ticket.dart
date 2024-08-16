@@ -9,7 +9,7 @@ class TicketSuccessPage extends StatelessWidget {
       appBar: AppBar(
         title: const Text(''),
         backgroundColor: Colors.white,
-        iconTheme: const IconThemeData(color: Colors.black),
+        iconTheme: const IconThemeData(color: Color(0xff111928)),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),

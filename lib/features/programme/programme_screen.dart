@@ -23,10 +23,10 @@ class ProgrammeScreen extends StatelessWidget {
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 16.0), 
               child: TabBar(
-                indicatorColor: Colors.purple,
+                indicatorColor: Color(0xFF6C33DB),
                 indicatorWeight: 3.0,
-                labelColor: Colors.purple,
-                unselectedLabelColor: Colors.grey,
+                labelColor: Color(0xFF6C33DB),
+                unselectedLabelColor: Color(0xff667085),
                 labelStyle: TextStyle(
                   fontSize: 16.0,
                   fontWeight: FontWeight.bold,

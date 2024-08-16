@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:sabeel/features/programme/formation/model/formation_model.dart';
+import 'package:sabeel/features/programme/formation/views/formation_detail_page.dart';
 import 'package:sabeel/widgets/formation_card.dart';
 import 'package:sabeel/widgets/search_bar.dart' as custom;
-import 'formation_detail_page.dart';
 
 class FormationsTab extends StatelessWidget {
   final List<FormationModel> formations;

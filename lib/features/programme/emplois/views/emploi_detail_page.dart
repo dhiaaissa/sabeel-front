@@ -13,10 +13,10 @@ class EmploiDetailPage extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.black),
+        iconTheme: const IconThemeData(color: Color(0xff111928)),
         title: const Text(
           "Détails de l'emploi",
-          style: TextStyle(color: Colors.black),
+          style: TextStyle(color: Color(0xff111928)),
         ),
       ),
       body: SingleChildScrollView(
@@ -29,7 +29,7 @@ class EmploiDetailPage extends StatelessWidget {
                 child: Column(
                   children: [
                     Image.asset(
-                      'assets/logoapp.png', // Replace with your company logo asset
+                      'assets/google.png', // Replace with your company logo asset
                       width: 80,
                       height: 80,
                     ),
@@ -45,14 +45,14 @@ class EmploiDetailPage extends StatelessWidget {
                     Text(
                       "${emploi.title} - ${emploi.title} - il y a ${emploi.title}",
                       style: const TextStyle(
-                        color: Colors.grey,
+                        color: Color(0xff667085),
                       ),
                     ),
                   ],
                 ),
               ),
               const SizedBox(height: 16.0),
-              Divider(color: Colors.grey.shade300),
+              const Divider(color: Color(0xff667085)),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -62,7 +62,7 @@ class EmploiDetailPage extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 16.0),
-              Divider(color: Colors.grey.shade300),
+              
               const Text(
                 'Description de l\'emploi',
                 style: TextStyle(
@@ -73,10 +73,10 @@ class EmploiDetailPage extends StatelessWidget {
               const SizedBox(height: 8.0),
               Text(
                 emploi.title,
-                style: const TextStyle(fontSize: 16.0, color: Colors.grey),
+                style: const TextStyle(fontSize: 16.0, color: Color(0xff667085)),
               ),
               const SizedBox(height: 16.0),
-              Divider(color: Colors.grey.shade300),
+              
               const Text(
                 'Exigences',
                 style: TextStyle(
@@ -90,7 +90,7 @@ class EmploiDetailPage extends StatelessWidget {
                // children: emploi.title.map((req) => _buildRequirementItem(req)).toList(),
               ),
               const SizedBox(height: 16.0),
-              Divider(color: Colors.grey.shade300),
+             
               const Text(
                 'Emplacement',
                 style: TextStyle(
@@ -110,13 +110,13 @@ class EmploiDetailPage extends StatelessWidget {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12.0),
                   image: const DecorationImage(
-                    image: AssetImage('assets/logoapp.png'), // Replace with your map image asset
+                    image: AssetImage('assets/map.png'), 
                     fit: BoxFit.cover,
                   ),
                 ),
               ),
               const SizedBox(height: 16.0),
-              Divider(color: Colors.grey.shade300),
+             
               const Text(
                 'Informations',
                 style: TextStyle(
@@ -132,7 +132,7 @@ class EmploiDetailPage extends StatelessWidget {
               Center(
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.purple,
+                    backgroundColor: const Color(0xFF6C33DB),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(30.0),
                     ),
@@ -174,7 +174,7 @@ class EmploiDetailPage extends StatelessWidget {
           style: const TextStyle(
             fontWeight: FontWeight.bold,
             fontSize: 16.0,
-            color: Colors.grey,
+            color: Color(0xff667085),
           ),
         ),
         const SizedBox(height: 8.0),
@@ -182,7 +182,7 @@ class EmploiDetailPage extends StatelessWidget {
           value,
           style: const TextStyle(
             fontSize: 16.0,
-            color: Colors.lightBlue,
+            color: Color(0xFF6C33DB)
           ),
         ),
       ],
@@ -195,7 +195,7 @@ class EmploiDetailPage extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.circle, size: 6.0, color: Colors.grey),
+          const Icon(Icons.circle, size: 6.0, color: Color(0xff667085)),
           const SizedBox(width: 8.0),
           Expanded(
             child: Text(

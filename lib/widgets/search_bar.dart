@@ -12,7 +12,7 @@ class SearchBar extends StatelessWidget {
         borderRadius: BorderRadius.circular(30.0),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.3),
+            color: const Color(0xff667085).withOpacity(0.3),
             spreadRadius: 2,
             blurRadius: 5,
             offset: const Offset(0, 3),
@@ -21,7 +21,7 @@ class SearchBar extends StatelessWidget {
       ),
       child: const Row(
         children: [
-          Icon(Icons.search, color: Colors.grey),
+          Icon(Icons.search, color: Color(0xff667085)),
           SizedBox(width: 8.0),
           Expanded(
             child: TextField(
@@ -31,7 +31,7 @@ class SearchBar extends StatelessWidget {
               ),
             ),
           ),
-          Icon(Icons.filter_list, color: Colors.grey),
+          Icon(Icons.filter_list, color: Color(0xff667085)),
         ],
       ),
     );

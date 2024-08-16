@@ -20,7 +20,7 @@ class AppProgressIndicator extends StatelessWidget {
             children: [
               const LinearProgressIndicator(
                 valueColor: AlwaysStoppedAnimation<Color>(Colors.indigo),
-                backgroundColor: Colors.grey,
+                backgroundColor: Color(0xff667085),
               ),
               SizedBox(height: 16.v),
               Text(

@@ -12,10 +12,10 @@ class FormationDetailPage extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.black),
+        iconTheme: const IconThemeData(color: Color(0xff111928)),
         title: const Text(
           "Détails de la formation",
-          style: TextStyle(color: Colors.black),
+          style: TextStyle(color: Color(0xff111928)),
         ),
       ),
       body: SingleChildScrollView(
@@ -37,11 +37,11 @@ class FormationDetailPage extends StatelessWidget {
                 style: const TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 16.0,
-                  color: Colors.grey,
+                  color: Color(0xff667085),
                 ),
               ),
               const SizedBox(height: 16.0),
-              Divider(color: Colors.grey.shade300),
+              const Divider(color: Color(0xff667085)),
               const Text(
                 'Ce que vous apprendrez',
                 style: TextStyle(
@@ -54,7 +54,7 @@ class FormationDetailPage extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 4.0),
                     child: Row(
                       children: [
-                        const Icon(Icons.check, color: Colors.purple),
+                        const Icon(Icons.check, color: Color(0xFF6C33DB)),
                         const SizedBox(width: 8.0),
                         Expanded(
                           child: Text(
@@ -66,7 +66,7 @@ class FormationDetailPage extends StatelessWidget {
                     ),
                   )),
               const SizedBox(height: 16.0),
-              Divider(color: Colors.grey.shade300),
+              const Divider(color: Color(0xff667085)),
               const Text(
                 'Contenu du cours',
                 style: TextStyle(
@@ -79,11 +79,11 @@ class FormationDetailPage extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 4.0),
                     child: Text(
                       section,
-                      style: const TextStyle(fontSize: 16.0, color: Colors.grey),
+                      style: const TextStyle(fontSize: 16.0, color: Color(0xff667085)),
                     ),
                   )),
               const SizedBox(height: 16.0),
-              Divider(color: Colors.grey.shade300),
+              const Divider(color: Color(0xff667085)),
               const Text(
                 'Description',
                 style: TextStyle(
@@ -94,13 +94,13 @@ class FormationDetailPage extends StatelessWidget {
               const SizedBox(height: 8.0),
               Text(
                 formation.description,
-                style: const TextStyle(fontSize: 16.0, color: Colors.grey),
+                style: const TextStyle(fontSize: 16.0, color: Color(0xff667085)),
               ),
               const SizedBox(height: 24.0),
               Center(
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.purple,
+                    backgroundColor: const Color(0xFF6C33DB),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(30.0),
                     ),
