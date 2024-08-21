@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:sabeel/features/auth/view_models/user_view_model.dart';
 import 'package:sabeel/features/mission/views/mission_page.dart';
 import 'package:sabeel/features/programme/programme_screen.dart';
 import 'package:sabeel/features/settings/views/settings_page.dart';
@@ -47,9 +49,19 @@ class _HomePageState extends State<HomePage> {
       return false; // Prevent navigating back to sign-in
     }
   }
+   @override
+@override
+void initState() {
+  super.initState();
+  final authProvider = Provider.of<AuthProvider>(context, listen: false);
+  authProvider.loadToken(); // Load token and user ID from shared preferences and trigger loadCurrentUser
+}
+  
 
   @override
   Widget build(BuildContext context) {
+        final authProvider = Provider.of<AuthProvider>(context); // Correctly initialize authProvider
+
     return PopScope(
       canPop: false,
       child: Scaffold(
@@ -57,7 +69,7 @@ class _HomePageState extends State<HomePage> {
             ? AppBar(
                 automaticallyImplyLeading: false, // Remove the back button
                 title: Text(_currentIndex == 0
-                    ? 'Bonjour, Marissa Edward'
+                    ?'Bonjour, ${authProvider.userName}'
                     : _currentIndex == 1
                         ? 'Programme'
                         : _currentIndex == 2

@@ -5,7 +5,7 @@ import 'package:sabeel/features/mission/views/survey_page.dart';
 class MissionDetailPage extends StatelessWidget {
   final Mission mission;
 
-  const MissionDetailPage({required this.mission});
+  const MissionDetailPage({super.key, required this.mission});
 
   @override
   Widget build(BuildContext context) {
@@ -38,12 +38,12 @@ class MissionDetailPage extends StatelessWidget {
           children: [
             Text(
               mission.title,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             Text(
               'Terminez la mission finale pour réclamer vos points.',
               style: TextStyle(
@@ -51,7 +51,7 @@ class MissionDetailPage extends StatelessWidget {
                 color: Colors.grey[700],
               ),
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             Text(
               mission.title, // assuming description is a field in Mission
               style: TextStyle(
@@ -67,17 +67,17 @@ class MissionDetailPage extends StatelessWidget {
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(30.0), 
     ),
-    minimumSize: Size(double.infinity, 50), 
+    minimumSize: const Size(double.infinity, 50), 
   ),
    onPressed: () {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => SurveyPage(),
+        builder: (context) => const SurveyPage(),
       ),
     );
   },
-  child: Text(
+  child: const Text(
     'Rejoindre',
     style: TextStyle(fontSize: 16),
   ),

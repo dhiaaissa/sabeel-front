@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 class SurveyPage extends StatefulWidget {
+  const SurveyPage({super.key});
+
   @override
   _SurveyPageState createState() => _SurveyPageState();
 }
@@ -12,13 +14,13 @@ class _SurveyPageState extends State<SurveyPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(
+        title: const Text(
           'Enquête auprès des clients',
           style: TextStyle(color: Colors.black),
         ),
         backgroundColor: Colors.white,
         elevation: 0,
-        iconTheme: IconThemeData(color: Colors.black),
+        iconTheme: const IconThemeData(color: Colors.black),
         centerTitle: true,
       ),
       body: Padding(
@@ -31,7 +33,7 @@ class _SurveyPageState extends State<SurveyPage> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: List.generate(6, (index) {
                 return Container(
-                  margin: EdgeInsets.symmetric(horizontal: 4.0),
+                  margin: const EdgeInsets.symmetric(horizontal: 4.0),
                   height: 8,
                   width: index == 0 ? 24 : 16,
                   decoration: BoxDecoration(
@@ -41,15 +43,15 @@ class _SurveyPageState extends State<SurveyPage> {
                 );
               }),
             ),
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
 
             // Survey Card Container
             Container(
-              padding: EdgeInsets.all(20),
+              padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(20),
-                boxShadow: [
+                boxShadow: const [
                   BoxShadow(
                     color: Colors.black12,
                     blurRadius: 8,
@@ -61,7 +63,7 @@ class _SurveyPageState extends State<SurveyPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Question Header
-                  Text(
+                  const Text(
                     'Question 1 sur 6',
                     style: TextStyle(
                       color: Colors.orange,
@@ -69,10 +71,10 @@ class _SurveyPageState extends State<SurveyPage> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  SizedBox(height: 10),
+                  const SizedBox(height: 10),
 
                   // Question Text
-                  Text(
+                  const Text(
                     'À quelle fréquence achetez-vous nos produits par mois ?',
                     style: TextStyle(
                       fontSize: 20,
@@ -80,7 +82,7 @@ class _SurveyPageState extends State<SurveyPage> {
                       height: 1.3,
                     ),
                   ),
-                  SizedBox(height: 20),
+                  const SizedBox(height: 20),
 
                   // Options
                   _buildCustomOption('Jamais', 0),
@@ -91,10 +93,10 @@ class _SurveyPageState extends State<SurveyPage> {
               ),
             ),
 
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
 
             // Helper Text
-            Center(
+            const Center(
               child: Text(
                 'Vous devez choisir une réponse',
                 style: TextStyle(
@@ -104,10 +106,10 @@ class _SurveyPageState extends State<SurveyPage> {
               ),
             ),
 
-            Spacer(),
+            const Spacer(),
 
             // Next Button
-            Container(
+            SizedBox(
               width: double.infinity,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
@@ -115,12 +117,12 @@ class _SurveyPageState extends State<SurveyPage> {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(30.0),
                   ),
-                  padding: EdgeInsets.symmetric(vertical: 16), // Increased height for the button
+                  padding: const EdgeInsets.symmetric(vertical: 16), // Increased height for the button
                 ),
                 onPressed: () {
                   // Handle next question logic here
                 },
-                child: Text(
+                child: const Text(
                   'Suivante',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
@@ -163,10 +165,10 @@ class _SurveyPageState extends State<SurveyPage> {
                   },
                   activeColor: Colors.purple,
                 ),
-                SizedBox(width: 8),
+                const SizedBox(width: 8),
                 Text(
                   text,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                     color: Colors.black,

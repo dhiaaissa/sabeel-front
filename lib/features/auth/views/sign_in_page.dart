@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sabeel/features/auth/view_models/auth_provider.dart';
+import 'package:sabeel/features/auth/view_models/user_view_model.dart';
 import 'package:sabeel/routes/route_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -38,22 +38,17 @@ class _SignInPageState extends State<SignInPage> {
 
 
   }
+void _handleGoogleSignIn() async {
+  await Provider.of<AuthProvider>(context, listen: false).signInWithGoogle();
 
-   void _handleGoogleSignIn() async {
-    await Provider.of<AuthProvider>(context, listen: false).signInWithGoogle();
+  final authResponse = Provider.of<AuthProvider>(context, listen: false).authResponse;
 
-    final authResponse = Provider.of<AuthProvider>(context, listen: false).authResponse;
 
-    if (authResponse != null && authResponse.error == null) {
-      // Navigate to home if login is successful
-      Navigator.pushNamed(context, '/home');
-    } else {
-      // Show error message
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(authResponse?.error ?? 'Google Sign-In failed')),
-      );
-    }
-  }
+    // Proceed to home if successful
+    Navigator.pushNamed(context, '/home');
+ 
+}
+
 
   @override
   void dispose() {

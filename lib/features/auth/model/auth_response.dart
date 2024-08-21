@@ -3,14 +3,15 @@ class AuthResponse {
   final String? message;
   final String? error;
   final String? status;
-
-  AuthResponse({this.token, this.message, this.error,this.status});
+  final String? userId; 
+  AuthResponse({this.token, this.message, this.error,this.status,this.userId});
 
   // Factory constructor to create an AuthResponse from a JSON map
   factory AuthResponse.fromJson(Map<String, dynamic> json) {
     return AuthResponse(
       token: json['token'],
       message: json['message'],
+      userId: json['userId'] as String?,
       error: json['error'],
       status: json['status'],
     );

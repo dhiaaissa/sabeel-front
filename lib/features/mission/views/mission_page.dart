@@ -6,16 +6,18 @@ import '../view_models/mission_view_model.dart';
 class MissionPage extends StatelessWidget {
   final MissionViewModel viewModel = MissionViewModel();
 
+  MissionPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
         child: Column(
           children: [
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             Expanded(
               child: Container(
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
                 ),
@@ -24,14 +26,14 @@ class MissionPage extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      const Text(
                         'Missions actuelles',
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      SizedBox(height: 10),
+                      const SizedBox(height: 10),
                       Row(
                         children: viewModel.currentMissions
                             .map((mission) => Expanded(
@@ -39,18 +41,18 @@ class MissionPage extends StatelessWidget {
                                 ))
                             .toList(),
                       ),
-                      SizedBox(height: 20),
-                      Text(
+                      const SizedBox(height: 20),
+                      const Text(
                         'Missions disponibles',
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      SizedBox(height: 10),
+                      const SizedBox(height: 10),
                       Expanded(
                         child: GridView.builder(
-                          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 2,
                             mainAxisSpacing: 10,
                             crossAxisSpacing: 10,
@@ -78,16 +80,16 @@ class MissionPage extends StatelessWidget {
 class MissionCard extends StatelessWidget {
   final Mission mission;
 
-  const MissionCard({required this.mission});
+  const MissionCard({super.key, required this.mission});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(16),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(15),
-        boxShadow: [
+        boxShadow: const [
           BoxShadow(
             color: Colors.black12,
             blurRadius: 5,
@@ -99,28 +101,28 @@ class MissionCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           
-          Text(
+          const Text(
             'Get 500 points',
-             style: const TextStyle(
+             style: TextStyle(
                     color: Colors.orange,
                     fontWeight: FontWeight.bold,
                   ),
           ),
-          SizedBox(height: 8),
+          const SizedBox(height: 8),
           Text(
             mission.title,
-            style: TextStyle(
+            style: const TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: 14, // Reduced font size for better fit
             ),
           ),
-          SizedBox(height: 10),
+          const SizedBox(height: 10),
           LinearProgressIndicator(
             value: mission.progress / mission.total,
             backgroundColor: Colors.grey[300],
-            valueColor: AlwaysStoppedAnimation<Color>(Colors.purple),
+            valueColor: const AlwaysStoppedAnimation<Color>(Colors.purple),
           ),
-          SizedBox(height: 5),
+          const SizedBox(height: 5),
           Text('${mission.progress} of ${mission.total}'),
         ],
       ),
@@ -131,7 +133,7 @@ class MissionCard extends StatelessWidget {
 class AvailableMissionCard extends StatelessWidget {
   final Mission mission;
 
-  const AvailableMissionCard({required this.mission});
+  const AvailableMissionCard({super.key, required this.mission});
 
   @override
   Widget build(BuildContext context) {
@@ -158,9 +160,9 @@ class AvailableMissionCard extends StatelessWidget {
               color: Colors.orange[100],
               borderRadius: BorderRadius.circular(8.0),
             ),
-            child: Text(
+            child: const Text(
               'Get 500 points',
-               style: const TextStyle(
+               style: TextStyle(
                     color: Colors.orange,
                     fontWeight: FontWeight.bold,
                   ),

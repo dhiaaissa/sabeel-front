@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:sabeel/features/auth/view_models/user_view_model.dart'; 
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({Key? key}) : super(key: key);
@@ -10,14 +12,28 @@ class ProfilePage extends StatefulWidget {
 class _ProfilePageState extends State<ProfilePage> {
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _nameController = TextEditingController();
-  final TextEditingController _usernameController = TextEditingController();
-  final TextEditingController _userIdController = TextEditingController();
-  final TextEditingController _dobController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _degreeController = TextEditingController(text: 'Électricien de Bâtiment.pdf');
-  final TextEditingController _experienceController = TextEditingController();
+  final TextEditingController _skillsController = TextEditingController();
   String _gender = 'Femme';
+
+@override
+void initState() {
+  super.initState();
+  final authProvider = Provider.of<AuthProvider>(context, listen: false);
+
+  // Populate the form fields with existing user data from AuthProvider
+  final currentUser = authProvider.currentUser;
+  if (currentUser != null) {
+    _nameController.text = "${currentUser.firstName} ${currentUser.lastName}";
+    _phoneController.text = currentUser.phoneNumber ?? '';
+    _emailController.text = currentUser.email;
+    _skillsController.text = currentUser.skills ?? ''; 
+    
+    // _gender = currentUser.gender ?? 'Femme'; 
+  }
+}
+
 
   InputDecoration _inputDecoration(String labelText, {Widget? suffixIcon}) {
     return InputDecoration(
@@ -86,52 +102,14 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
               const SizedBox(height: 20),
               TextFormField(
-                controller: _usernameController,
-                decoration: _inputDecoration("Nom d'utilisateur"),
-              ),
-              const SizedBox(height: 20),
-              Text(
-                'INFORMATIONS PERSONNELLES',
-                style: TextStyle(
-                  color: Colors.grey.shade700,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16.0,
-                ),
-              ),
-              const SizedBox(height: 10),
-              TextFormField(
-                controller: _userIdController,
-                decoration: _inputDecoration(
-                  'ID de l\'utilisateur',
-                  suffixIcon: const Icon(Icons.lock, color: Colors.deepPurple),
-                ),
-              ),
-              const SizedBox(height: 20),
-              TextFormField(
-                controller: _dobController,
-                decoration: _inputDecoration('Date de naissance'),
-                onTap: () async {
-                  FocusScope.of(context).requestFocus(FocusNode());
-                  DateTime? date = await showDatePicker(
-                    context: context,
-                    initialDate: DateTime(1994, 6, 12),
-                    firstDate: DateTime(1900),
-                    lastDate: DateTime(2100),
-                  );
-                  if (date != null) {
-                    _dobController.text = "${date.day} ${date.month} ${date.year}";
-                  }
-                },
+                controller: _emailController,
+                readOnly: true, // Email is typically not editable
+                decoration: _inputDecoration('Email', suffixIcon: const Icon(Icons.lock)),
               ),
               const SizedBox(height: 20),
               TextFormField(
                 controller: _phoneController,
                 decoration: _inputDecoration('Numéro de téléphone'),
-              ),
-              const SizedBox(height: 20),
-              TextFormField(
-                controller: _emailController,
-                decoration: _inputDecoration('Email'),
               ),
               const SizedBox(height: 20),
               const Text(
@@ -220,7 +198,7 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
               const SizedBox(height: 20),
               Text(
-                'INFORMATIONS PROFESSIONNELLE',
+                'INFORMATIONS PROFESSIONNELLES',
                 style: TextStyle(
                   color: Colors.grey.shade700,
                   fontWeight: FontWeight.bold,
@@ -229,66 +207,40 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
               const SizedBox(height: 10),
               TextFormField(
-                controller: _degreeController,
-                decoration: _inputDecoration(
-                  'Diplôme',
-                  suffixIcon: GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        _degreeController.clear();
-                      });
-                    },
-                    child: const Icon(Icons.clear, color: Colors.deepPurple),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-              GestureDetector(
-                onTap: () {
-                  // Handle file upload action
-                },
-                child: Container(
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12.0),
-                    color: Colors.grey.shade100,
-                    border: Border.all(color: Colors.deepPurple.shade100),
-                  ),
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    children: [
-                      Icon(
-                        Icons.upload_file,
-                        color: Colors.deepPurple,
-                        size: 40.0,
-                      ),
-                      const SizedBox(height: 10),
-                      Text(
-                        'Cliquez pour télécharger',
-                        style: TextStyle(color: Colors.deepPurple, fontWeight: FontWeight.bold),
-                      ),
-                      const SizedBox(height: 5),
-                      const Text(
-                        'Fichiers PDF, Png ou Jpg, chacun jusqu\'à 5 Mo',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: Colors.grey),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-              TextFormField(
-                controller: _experienceController,
-                maxLines: 5,
-                decoration: _inputDecoration('Parlez nous de votre expérience'),
+                controller: _skillsController,
+                decoration: _inputDecoration('Compétences'),
               ),
               const SizedBox(height: 30),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: () {
-                    // Handle save action
+                    if (_formKey.currentState?.validate() ?? false) {
+                     
+                      Navigator.pushNamedAndRemoveUntil(context, '/home', (route) => false);
+                      final authProvider = Provider.of<AuthProvider>(context, listen: false);
+                      final fullName = _nameController.text.split(" ");
+                      final firstName = fullName.isNotEmpty ? fullName.first : "";
+                      final lastName = fullName.length > 1 ? fullName.last : "";
+
+                      authProvider.updateUserProfile(
+                        firstName: firstName,
+                        lastName: lastName,
+                        email: _emailController.text,
+                        phoneNumber: _phoneController.text,
+                        skills: _skillsController.text,
+                      ).then((_) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Profile updated successfully!')),
+                        );
+                      }).catchError((error) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text('Failed to update profile: $error')),
+                        );
+                      }
+                      )
+                      ;
+                    }
                   },
                   style: ElevatedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 16.0),
@@ -297,7 +249,8 @@ class _ProfilePageState extends State<ProfilePage> {
                   ),
                   child: const Text(
                     'Sauvegarder',
-                    style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
+                    style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold,color: Colors.white),
+                   
                   ),
                 ),
               ),

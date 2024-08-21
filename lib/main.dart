@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/consts/styles.dart';
+import 'package:sabeel/features/programme/emplois/view_model/emploi_view_model.dart';
 import 'package:sabeel/routes/route_manager.dart';
-import 'package:sabeel/features/auth/view_models/auth_provider.dart';
+import 'package:sabeel/features/auth/view_models/user_view_model.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -11,6 +12,7 @@ Future<void> main() async {
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => AuthProvider()),
+          ChangeNotifierProvider(create: (_) => JobProvider()),
         // ajout peoviders okhrin
       ],
       child: const MyApp(),

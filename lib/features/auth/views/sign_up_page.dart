@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../view_models/auth_provider.dart';
+import 'package:sabeel/features/auth/view_models/user_view_model.dart';
 import '../model/sign_up_dto.dart';
 
 class SignUpPage extends StatefulWidget {
@@ -265,7 +265,7 @@ class _SignUpPageState extends State<SignUpPage> {
                                 ),
                               ),
                               child: authProvider.isLoading
-                                  ? CircularProgressIndicator()
+                                  ? const CircularProgressIndicator()
                                   : const Text(
                                       "S'inscrire",
                                       style: TextStyle(
@@ -278,7 +278,7 @@ class _SignUpPageState extends State<SignUpPage> {
                             const SizedBox(height: 10),
                             Text(
                               authProvider.authResponse!.error!,
-                              style: TextStyle(color: Colors.red),
+                              style: const TextStyle(color: Colors.red),
                             ),
                           ],
                         ],

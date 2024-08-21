@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:sabeel/features/programme/emplois/model/emploi_model.dart';
-import 'job_application_progress_page.dart';
+import 'package:sabeel/features/programme/emplois/model/job_offer_model.dart';
 
 class ApplicationPage extends StatelessWidget {
-  final EmploiModel emploi;
+  final JobOffer jobOffer;
 
-  const ApplicationPage({super.key, required this.emploi});
+  const ApplicationPage({super.key, required this.jobOffer});
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +34,7 @@ class ApplicationPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 8.0),
                     Text(
-                      emploi.title,
+                      jobOffer.title ?? 'No title available',  // Handle null title
                       style: const TextStyle(
                         fontSize: 20.0,
                         fontWeight: FontWeight.bold,
@@ -43,7 +42,7 @@ class ApplicationPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 4.0),
                     Text(
-                      "${emploi.experience} - ${emploi.experience} - il y a ${emploi.experience}",
+                      "Posted on ${jobOffer.postDate ?? 'Unknown date'}",  // Handle null postDate
                       style: const TextStyle(
                         color: Color(0xff667085),
                       ),
@@ -61,37 +60,34 @@ class ApplicationPage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8.0),
-              GestureDetector(
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => JobApplicationProgressPage(emploi: emploi),
-                    ),
-                  );
-                },
-                child: Container(
-                  padding: const EdgeInsets.all(16.0),
-                  decoration: BoxDecoration(
-                    color: const Color(0xff667085),
-                    borderRadius: BorderRadius.circular(12.0),
-                  ),
-                  child: const Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.file_upload, color: Colors.purple),
-                      SizedBox(width: 8.0),
-                      Text(
-                        "Télécharger un CV",
-                        style: TextStyle(color: Colors.purple, fontWeight: FontWeight.bold),
+              Container(
+                padding: const EdgeInsets.all(16.0),
+                decoration: BoxDecoration(
+                  color: const Color(0xff667085),
+                  borderRadius: BorderRadius.circular(12.0),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(Icons.picture_as_pdf, color: Colors.red),
+                    const SizedBox(width: 8.0),
+                    const Expanded(
+                      child: Text(
+                        "Your CV - PDF",  // You can replace with dynamic content
+                        style: TextStyle(fontWeight: FontWeight.bold),
                       ),
-                    ],
-                  ),
+                    ),
+                    GestureDetector(
+                      onTap: () {
+                        // Handle file removal
+                      },
+                      child: const Icon(Icons.delete, color: Colors.red),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: 8.0),
               const Text(
-                "Fichiers PDF, Png ou Jpg, chacun jusqu'à 5 Mo",
+                "867 Kb . 14 Feb 2022 at 11:30 am",  // Example static text
                 style: TextStyle(color: Color(0xff667085)),
               ),
               const SizedBox(height: 16.0),
@@ -113,12 +109,7 @@ class ApplicationPage extends StatelessWidget {
               const SizedBox(height: 16.0),
               ElevatedButton(
                 onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => JobApplicationProgressPage(emploi: emploi),
-                    ),
-                  );
+                  // Handle application submission
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.purple,

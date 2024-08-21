@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:sabeel/features/programme/emplois/model/emploi_model.dart';
+import 'package:sabeel/features/programme/emplois/model/job_offer_model.dart';
 import 'package:sabeel/features/programme/emplois/views/aplication_page.dart';
 
-class EmploiDetailPage extends StatelessWidget {
-  final EmploiModel emploi;
+class JobOfferDetailPage extends StatelessWidget {
+  final JobOffer jobOffer;
 
-  const EmploiDetailPage({super.key, required this.emploi});
+  const JobOfferDetailPage({super.key, required this.jobOffer});
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +15,7 @@ class EmploiDetailPage extends StatelessWidget {
         elevation: 0,
         iconTheme: const IconThemeData(color: Color(0xff111928)),
         title: const Text(
-          "Détails de l'emploi",
+          "Détails de l'offre d'emploi",
           style: TextStyle(color: Color(0xff111928)),
         ),
       ),
@@ -35,7 +35,7 @@ class EmploiDetailPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 8.0),
                     Text(
-                      emploi.title,
+                      jobOffer.title ?? 'Titre indisponible',  // Handle null title
                       style: const TextStyle(
                         fontSize: 20.0,
                         fontWeight: FontWeight.bold,
@@ -43,7 +43,7 @@ class EmploiDetailPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 4.0),
                     Text(
-                      "${emploi.title} - ${emploi.title} - il y a ${emploi.title}",
+                      jobOffer.source ?? 'Source inconnue',
                       style: const TextStyle(
                         color: Color(0xff667085),
                       ),
@@ -56,15 +56,14 @@ class EmploiDetailPage extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  _buildDetailItem('Salaire', emploi.title),
-                  _buildDetailItem('Type d’emploi', emploi.title),
-                  _buildDetailItem('Position', emploi.title),
+                  _buildDetailItem('Salaire', jobOffer.date ?? 'N/A'), // Replace with actual salary field if available
+                  _buildDetailItem('Type d\'emploi', jobOffer.place ?? 'N/A'), // Replace with job type if available
+                  _buildDetailItem('nbplace', jobOffer.nbPosts ?? 'N/A'), // Replace with position if available
                 ],
               ),
               const SizedBox(height: 16.0),
-              
               const Text(
-                'Description de l\'emploi',
+                'Description de l\'offre',
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 16.0,
@@ -72,11 +71,10 @@ class EmploiDetailPage extends StatelessWidget {
               ),
               const SizedBox(height: 8.0),
               Text(
-                emploi.title,
+                jobOffer.description,
                 style: const TextStyle(fontSize: 16.0, color: Color(0xff667085)),
               ),
               const SizedBox(height: 16.0),
-              
               const Text(
                 'Exigences',
                 style: TextStyle(
@@ -85,12 +83,9 @@ class EmploiDetailPage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8.0),
-              const Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-               // children: emploi.title.map((req) => _buildRequirementItem(req)).toList(),
-              ),
+              // Replace this placeholder with the actual requirements list
+              const Text('Voir les détails de l\'offre pour les exigences.', style: TextStyle(fontSize: 16.0, color: Color(0xff667085))),
               const SizedBox(height: 16.0),
-             
               const Text(
                 'Emplacement',
                 style: TextStyle(
@@ -100,7 +95,7 @@ class EmploiDetailPage extends StatelessWidget {
               ),
               const SizedBox(height: 8.0),
               Text(
-                emploi.title,
+                jobOffer.place ?? 'Non spécifié',
                 style: const TextStyle(fontSize: 16.0),
               ),
               const SizedBox(height: 16.0),
@@ -110,13 +105,12 @@ class EmploiDetailPage extends StatelessWidget {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12.0),
                   image: const DecorationImage(
-                    image: AssetImage('assets/map.png'), 
+                    image: AssetImage('assets/map.png'), // Replace with actual map or image
                     fit: BoxFit.cover,
                   ),
                 ),
               ),
               const SizedBox(height: 16.0),
-             
               const Text(
                 'Informations',
                 style: TextStyle(
@@ -125,9 +119,9 @@ class EmploiDetailPage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8.0),
-              _buildInfoItem('Qualification', emploi.title),
-              _buildInfoItem('Expérience', emploi.experience),
-              _buildInfoItem('Spécialisation', emploi.title),
+              _buildInfoItem('Qualification', jobOffer.title ?? 'Non spécifiée'), // Adjust to use correct field if available
+              _buildInfoItem('Expérience', jobOffer.date ?? 'Non spécifiée'), // Adjust to use correct field
+              _buildInfoItem('Spécialisation', jobOffer.title ?? 'Non spécifiée'), // Adjust to use correct field
               const SizedBox(height: 24.0),
               Center(
                 child: ElevatedButton(
@@ -145,7 +139,7 @@ class EmploiDetailPage extends StatelessWidget {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => ApplicationPage(emploi: emploi),
+                        builder: (context) => ApplicationPage(jobOffer: jobOffer),
                       ),
                     );
                   },
@@ -182,29 +176,10 @@ class EmploiDetailPage extends StatelessWidget {
           value,
           style: const TextStyle(
             fontSize: 16.0,
-            color: Color(0xFF6C33DB)
+            color: Color(0xFF6C33DB),
           ),
         ),
       ],
-    );
-  }
-
-  Widget _buildRequirementItem(String requirement) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8.0),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Icon(Icons.circle, size: 6.0, color: Color(0xff667085)),
-          const SizedBox(width: 8.0),
-          Expanded(
-            child: Text(
-              requirement,
-              style: const TextStyle(fontSize: 16.0),
-            ),
-          ),
-        ],
-      ),
     );
   }
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sabeel/features/auth/view_models/auth_provider.dart';
+import 'package:sabeel/features/auth/view_models/user_view_model.dart';
 import 'package:sabeel/routes/route_manager.dart';
 
 class LogoutDialog extends StatelessWidget {

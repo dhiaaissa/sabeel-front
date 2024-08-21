@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:sabeel/features/programme/emplois/model/emploi_model.dart';
+import 'package:sabeel/features/programme/emplois/model/job_offer_model.dart';
 import 'job_application_success_page.dart';
 
 class JobApplicationProgressPage extends StatelessWidget {
-  final EmploiModel emploi;
+  final JobOffer jobOffer;
 
-  const JobApplicationProgressPage({super.key, required this.emploi});
+  const JobApplicationProgressPage({super.key, required this.jobOffer});
 
   @override
   Widget build(BuildContext context) {
@@ -29,13 +29,13 @@ class JobApplicationProgressPage extends StatelessWidget {
                 child: Column(
                   children: [
                     Image.asset(
-                      'assets/logoapp.png', // Replace with your company logo asset
+                      'assets/logoapp.png',
                       width: 80,
                       height: 80,
                     ),
                     const SizedBox(height: 8.0),
                     Text(
-                      emploi.title,
+                      jobOffer.title ?? 'Titre indisponible',
                       style: const TextStyle(
                         fontSize: 20.0,
                         fontWeight: FontWeight.bold,
@@ -43,7 +43,7 @@ class JobApplicationProgressPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 4.0),
                     Text(
-                      "${emploi.experience} - ${emploi.experience} - il y a ${emploi.experience}",
+                      "Apply for ${jobOffer.title} - Location: ${jobOffer.place}",
                       style: const TextStyle(
                         color: Color(0xff667085),
                       ),
@@ -73,7 +73,7 @@ class JobApplicationProgressPage extends StatelessWidget {
                     const SizedBox(width: 8.0),
                     const Expanded(
                       child: Text(
-                        "Jamet kudasi - CV - UI/UX Designer",
+                        "Your CV - PDF",
                         style: TextStyle(fontWeight: FontWeight.bold),
                       ),
                     ),
