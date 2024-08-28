@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:sabeel/features/programme/formation/model/formation_model.dart';
+import 'package:sabeel/features/programme/formation/model/training_model.dart';
 
 class FormationCard extends StatelessWidget {
-  final FormationModel formation;
+  final TrainingModel formation;
   final VoidCallback onPressed;
 
   const FormationCard({super.key, required this.formation, required this.onPressed});
@@ -23,7 +23,7 @@ class FormationCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12.0),
               ),
               child: Text(
-                'Get ${formation.points} points',
+                'Get ${formation.title} points',
                 style: TextStyle(
                   color: Colors.orange.shade700,
                   fontWeight: FontWeight.bold,

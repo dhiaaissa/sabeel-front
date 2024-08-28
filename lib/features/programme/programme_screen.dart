@@ -1,22 +1,33 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sabeel/features/programme/emplois/view_model/emploi_view_model.dart';
+import 'package:sabeel/features/auth/view_models/user_view_model.dart';
+import 'package:sabeel/features/programme/emplois/view_model/job_view_model.dart';
 import 'package:sabeel/features/programme/emplois/views/emplois_tab.dart';
 import 'package:sabeel/features/programme/event/view_models/event_view_model.dart';
 import 'package:sabeel/features/programme/event/views/event_tab.dart';
-import 'package:sabeel/features/programme/formation/view_model/formation_view_model.dart';
-import 'package:sabeel/features/programme/formation/views/formation_tab.dart';
+import 'package:sabeel/features/programme/formation/view_model/training_view_model.dart';
+import 'package:sabeel/features/programme/formation/views/training_tab.dart';
+
 
 class ProgrammeScreen extends StatelessWidget {
   const ProgrammeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final eventViewModel = EventViewModel();
-    final formationViewModel = FormationViewModel();
+  
+    final authProvider = Provider.of<AuthProvider>(context, listen: false);
+    final authToken = authProvider.token; // Assuming token is stored here
 
-    return ChangeNotifierProvider(
-      create: (_) => JobProvider()..fetchJobOffers(),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => JobProvider()..fetchJobOffers()),
+        ChangeNotifierProvider(
+          create: (_) => TrainingProvider()..fetchTrainings(authToken: authToken), // Pass authToken here
+        ),
+         ChangeNotifierProvider(
+          create: (_) => EventProvider()..fetchEvents(authToken: authToken), // Pass authToken here
+        ),
+      ],
       child: DefaultTabController(
         length: 3,
         child: Scaffold(
@@ -47,9 +58,9 @@ class ProgrammeScreen extends StatelessWidget {
               Expanded(
                 child: TabBarView(
                   children: [
-                    const EmploisTab(), // No need to pass `emplois`
-                    EventsTab(events: eventViewModel.events),
-                    FormationsTab(formations: formationViewModel.formations),
+                    const EmploisTab(),
+                    const EventsTab(),
+                    const FormationsTab(), // No longer requires trainings parameter
                   ],
                 ),
               ),

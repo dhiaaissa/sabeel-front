@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:sabeel/features/programme/formation/model/formation_model.dart';
+import 'package:sabeel/features/programme/formation/model/training_model.dart';
 
 class FormationDetailPage extends StatelessWidget {
-  final FormationModel formation;
+  final TrainingModel formation;
 
   const FormationDetailPage({super.key, required this.formation});
 
@@ -32,15 +32,6 @@ class FormationDetailPage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8.0),
-              Text(
-                formation.subtitle,
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16.0,
-                  color: Color(0xff667085),
-                ),
-              ),
-              const SizedBox(height: 16.0),
               const Divider(color: Color(0xff667085)),
               const Text(
                 'Ce que vous apprendrez',

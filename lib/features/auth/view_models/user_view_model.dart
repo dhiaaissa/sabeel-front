@@ -28,6 +28,7 @@ class AuthProvider with ChangeNotifier {
   AuthResponse? get authResponse => _authResponse;
   String get userName => _userName;
   String get token => _token;
+  String get userId => _userId;
   UserDto? get currentUser => _currentUser;
 
   UserDto? _currentUser;
@@ -46,7 +47,7 @@ class AuthProvider with ChangeNotifier {
     }
   }
 
-  Future<void> setTokenAndUserId(String token, String userId) async {
+ Future<void> setTokenAndUserId(String token, String userId) async {
     _token = token;
     _userId = userId;
 
@@ -54,8 +55,8 @@ class AuthProvider with ChangeNotifier {
     await prefs.setString('token', token);
     await prefs.setString('userId', userId);
 
-    print("Token set: $_token");
-    print("User ID set: $_userId");
+    print("Token set: $_token"); // Debug: Print token when it is set
+    print("User ID set: $_userId"); // Debug: Print userId when it is set
 
     // Now that both are set, load the current user
     await loadCurrentUser();
@@ -73,8 +74,8 @@ class AuthProvider with ChangeNotifier {
     _token = prefs.getString('token') ?? "";
     _userId = prefs.getString('userId') ?? "";
 
-    print("Loaded token: $_token");
-    print("Loaded userId: $_userId");
+    print("Loaded token: $_token"); // Debug: Print loaded token
+    print("Loaded userId: $_userId"); // Debug: Print loaded userId
 
     if (_token.isNotEmpty && _userId.isNotEmpty) {
       await loadCurrentUser();
@@ -82,15 +83,13 @@ class AuthProvider with ChangeNotifier {
       print("Token or userId is empty, cannot load user");
     }
   }
-
-    Future<void> loadCurrentUser() async {
+ Future<void> loadCurrentUser() async {
     if (_token.isNotEmpty && _userId.isNotEmpty) {
-      print("Loading current user with token: $_token and userId: $_userId");
+      print("Loading current user with token: $_token and userId: $_userId"); // Debug: Print token and userId before loading user
       UserDto? user = await _authService.getCurrentUser(_token, _userId);
       if (user != null) {
-        _currentUser = user; // Store the loaded user information
-        _userName = "${user.firstName} ${user.lastName}";
-        print("User loaded: $_userName");
+        _currentUser = user;
+        print("User loaded: ${user.firstName} ${user.lastName}"); // Debug: Print user name after loading
         notifyListeners();
       } else {
         print("Failed to load user");
@@ -100,44 +99,44 @@ class AuthProvider with ChangeNotifier {
     }
   }
 
+
   Future<void> login(String email, String password, bool rememberMe) async {
-    _isLoading = true;
-    notifyListeners();
+  _isLoading = true;
+  notifyListeners();
 
-    try {
-      _authResponse = await _authService.login(email, password);
+  try {
+    _authResponse = await _authService.login(email, password);
 
-      if (_authResponse != null && _authResponse?.error == null) {
-        String token = _authResponse?.token ?? '';
-        String userId = '';
+    if (_authResponse != null && _authResponse?.error == null) {
+      String token = _authResponse?.token ?? '';
+      String userId = '';
 
-        if (token.isNotEmpty) {
-          // Decode the token to extract the user ID (UUID)
-          Map<String, dynamic> decodedToken = JwtDecoder.decode(token);
-          userId = decodedToken['id'] ?? ''; // Adjust the key based on your token's payload
+      if (token.isNotEmpty) {
+        // Decode the token to extract the user ID (UUID)
+        Map<String, dynamic> decodedToken = JwtDecoder.decode(token);
+        userId = decodedToken['sub'] ?? ''; // Adjust the key based on your token's payload
 
-          if (userId.isNotEmpty) {
-            await setTokenAndUserId(token, userId); // Set both token and userId together
-          } else {
-            print('Failed to extract userId from token.');
-          }
+        if (userId.isNotEmpty) {
+          await setTokenAndUserId(token, userId); // Set both token and userId together
         } else {
-          print('Login was successful, but token is missing.');
+          print('Failed to extract userId from token.');
         }
-
-        if (rememberMe) {
-          await _saveUserData(email, password);
-        }
+      } else {
+        print('Login was successful, but token is missing.');
       }
-    } catch (error) {
-      print("Login error: $error");
-      _authResponse = AuthResponse(error: error.toString());
-    } finally {
-      _isLoading = false;
-      notifyListeners();
-    }
-  }
 
+      if (rememberMe) {
+        await _saveUserData(email, password);
+      }
+    }
+  } catch (error) {
+    print("Login error: $error");
+    _authResponse = AuthResponse(error: error.toString());
+  } finally {
+    _isLoading = false;
+    notifyListeners();
+  }
+}
   Future<void> _saveUserData(String email, String password) async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     await prefs.setString('email', email);

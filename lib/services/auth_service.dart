@@ -7,7 +7,7 @@ import 'package:sabeel/features/auth/model/sign_up_dto.dart';
 import 'package:sabeel/features/auth/model/user_dto.dart';
 
 class AuthService {
-  final String baseUrl = 'http://10.0.2.2:8080/auth'; 
+  final String baseUrl = 'http://10.0.2.2:8080/api/v1/auth'; 
   final String baseUrlUser = 'http://10.0.2.2:8080/api/v1/users';
 
   Future<AuthResponse> register(SignUpDto signUpDto) async {
@@ -163,15 +163,12 @@ class AuthService {
 Future<UserDto?> getCurrentUser(String token, String userId) async {
   try {
     final response = await http.get(
-      Uri.parse('$baseUrlUser/$userId'), 
+      Uri.parse('$baseUrlUser/$userId'),
       headers: {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer $token',
       },
     ).timeout(const Duration(seconds: 20));
-
-    print('Response status code: ${response.statusCode}');
-    print('Response body: ${response.body}');
 
     if (response.statusCode == 200) {
       return UserDto.fromJson(jsonDecode(response.body));
@@ -186,10 +183,11 @@ Future<UserDto?> getCurrentUser(String token, String userId) async {
 }
 
 
+
   Future<bool> updateUserProfile(UserDto userDto, String token) async {
     try {
       final response = await http.put(
-        Uri.parse('$baseUrlUser/update/${userDto.id}'), // Ensure the URL contains the user ID
+        Uri.parse('$baseUrlUser/update-profile'), // Ensure the URL contains the user ID
         headers: {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $token',

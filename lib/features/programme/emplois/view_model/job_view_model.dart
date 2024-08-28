@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import 'package:sabeel/features/programme/emplois/model/job_offer_model.dart';
 import 'package:sabeel/services/job_service.dart';
 
@@ -7,25 +6,44 @@ class JobProvider with ChangeNotifier {
   final JobService _jobService = JobService();
 
   List<JobOffer> _jobOffers = [];
+  int _currentPage = 0;
+  int _totalPages = 1;
   bool _isLoading = false;
   String? _errorMessage;
 
   List<JobOffer> get jobOffers => _jobOffers;
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
+  int get currentPage => _currentPage;
+  int get totalPages => _totalPages;
 
-  Future<void> fetchJobOffers({String? criteria, int page = 0, int size = 10}) async {
+  Future<void> fetchJobOffers({String? criteria, int page = 0, int size = 20}) async {
     _isLoading = true;
     notifyListeners();
 
     try {
-      _jobOffers = await _jobService.getJobOffers(criteria: criteria, page: page, size: size);
+      final result = await _jobService.getJobOffers(criteria: criteria, page: page, size: size);
+      _jobOffers = result['offers'];
+      _currentPage = result['currentPage'];
+      _totalPages = result['totalPages'];
       _errorMessage = null;
     } catch (error) {
       _errorMessage = error.toString();
     } finally {
       _isLoading = false;
       notifyListeners();
+    }
+  }
+
+  void nextPage() {
+    if (_currentPage < _totalPages - 1) {
+      fetchJobOffers(page: _currentPage + 1);
+    }
+  }
+
+  void previousPage() {
+    if (_currentPage > 0) {
+      fetchJobOffers(page: _currentPage - 1);
     }
   }
 }

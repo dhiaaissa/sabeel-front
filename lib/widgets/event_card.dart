@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sabeel/features/programme/event/model/event_model.dart';
-import 'package:sabeel/features/programme/event/view_models/event_view_model.dart';
 
 class EventCard extends StatelessWidget {
-  
   final EventModel event;
   final VoidCallback onPressed;
 
@@ -15,16 +13,13 @@ class EventCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final gradient = EventViewModel().getCategoryGradient(event.category);
-
     return Padding(
-      
       padding: const EdgeInsets.only(right: 8.0),
       child: Container(
         width: 180,
         height: 200,
         decoration: BoxDecoration(
-          gradient: gradient,
+          gradient: _getEventGradient(event.location),
           borderRadius: BorderRadius.circular(12.0),
         ),
         child: Padding(
@@ -47,7 +42,7 @@ class EventCard extends StatelessWidget {
                 children: [
                   const Icon(Icons.location_on, color: Colors.white, size: 16.0),
                   const SizedBox(width: 4.0),
-                  Expanded( // Make sure the text doesn't overflow
+                  Expanded(
                     child: Text(
                       event.location,
                       style: const TextStyle(
@@ -64,7 +59,7 @@ class EventCard extends StatelessWidget {
                 children: [
                   const Icon(Icons.access_time, color: Colors.white, size: 16.0),
                   const SizedBox(width: 4.0),
-                  Expanded( // Make sure the text doesn't overflow
+                  Expanded(
                     child: Text(
                       event.time,
                       style: const TextStyle(
@@ -80,13 +75,13 @@ class EventCard extends StatelessWidget {
               Center(
                 child: Container(
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.3), // Adjust the opacity to blend with the card background
+                    color: Colors.white.withOpacity(0.3),
                     borderRadius: BorderRadius.circular(30.0),
                   ),
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.transparent, // Makes button background transparent
-                      shadowColor: Colors.transparent, // Removes shadow
+                      backgroundColor: Colors.transparent,
+                      shadowColor: Colors.transparent,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(30.0),
                       ),
@@ -103,6 +98,15 @@ class EventCard extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+
+  Gradient _getEventGradient(String category) {
+    // Update this with actual logic to return gradient based on the category
+    return const LinearGradient(
+      colors: [Color(0xFF6C33DB), Color(0xFF9B63D9)],
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
     );
   }
 }

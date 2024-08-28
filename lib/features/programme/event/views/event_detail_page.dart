@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:sabeel/features/programme/event/model/event_model.dart';
+import 'package:sabeel/features/programme/event/view_models/ticket_view_model.dart';
 import 'package:sabeel/features/programme/event/views/ticket_detail.dart';
 
 class EventDetailPage extends StatelessWidget {
@@ -66,7 +68,7 @@ class EventDetailPage extends StatelessWidget {
                           ),
                           const SizedBox(height: 8.0),
                           Text(
-                            event.location,
+                            event.date.toLocal().toString().split(' ')[0], // Use event date here
                             style: const TextStyle(
                               fontSize: 16.0,
                             ),
@@ -105,7 +107,7 @@ class EventDetailPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 8.0),
                   Text(
-                    event.location, // Use event description here
+                    event.description,
                     style: const TextStyle(
                       fontSize: 16.0,
                     ),
@@ -123,23 +125,44 @@ class EventDetailPage extends StatelessWidget {
                           horizontal: 24.0,
                         ),
                       ),
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => TicketDetailPage(
-                              eventTitle: event.title,
-                              location: 'Overlook Avenue, Belleville, New Jersey, États-Unis',
-                              date: '10 Juin 2022',
-                              time: '7:00 - 12:00 PM',
-                              section: '204',
-                              seat: 'B 14',
-                              cost: 'SAR 23',
-                              qrCode: 'assets/logoapp.png',
-                              ticketNumber: '93447150',
-                            ),
-                          ),
+                      onPressed: () async {
+                        final ticketProvider = Provider.of<TicketProvider>(context, listen: false);
+                        // Assuming you have the user's ID and token
+                        final userId = "YOUR_USER_ID"; // Replace with actual user ID
+                        final authToken = "YOUR_AUTH_TOKEN"; // Replace with actual auth token
+
+                        await ticketProvider.purchaseTicket(
+                          userId: userId,
+                          eventId: event.id,
+                          cost: 100.0, // Replace with actual cost
+                          section: '204',
+                          seat: 'B 14',
+                          authToken: authToken,
                         );
+
+                        if (ticketProvider.errorMessage == null) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => TicketDetailPage(
+                                eventTitle: event.title,
+                                location: event.location,
+                                date: event.date.toLocal().toString().split(' ')[0],
+                                time: event.time,
+                                section: '204',
+                                seat: 'B 14',
+                                cost: '100 SAR', // Replace with actual cost
+                                qrCode: 'assets/logoapp.png',
+                                ticketNumber: '12345678',
+                              ),
+                            ),
+                          );
+                        } else {
+                          // Handle error
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text(ticketProvider.errorMessage!)),
+                          );
+                        }
                       },
                       child: const Text(
                         'Obtenir un billet',

@@ -1,48 +1,37 @@
-import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:sabeel/features/programme/emplois/model/job_offer_model.dart';
 
 class JobService {
-  final String baseUrl = 'http://10.0.2.2:8080/job';
+  final String baseUrl = 'http://10.0.2.2:8080/api/v1/jobs';
 
-  Future<List<JobOffer>> getJobOffers({String? criteria, int page = 0, int size = 10}) async {
-    try {
-      // Build URI with query parameters
-      final uri = Uri.parse(baseUrl).replace(
-        queryParameters: {
-          'criteria': criteria ?? '',
-          'page': '$page',
-          'size': '$size',
-        },
-      );
+  Future<Map<String, dynamic>> getJobOffers({
+    String? criteria,
+    int page = 0,
+    int size = 20,
+  }) async {
+    final response = await http.get(
+      Uri.parse('$baseUrl/all?criteria=${criteria ?? ''}&page=$page&size=$size'),
+      headers: {'Content-Type': 'application/json'},
+    );
 
-      // Make the GET request
-      final response = await http.get(
-        uri,
-        headers: {'Content-Type': 'application/json'},
-      ).timeout(const Duration(seconds: 10));
+    if (response.statusCode == 200) {
+      final json = jsonDecode(utf8.decode(response.bodyBytes));
+      final List<JobOffer> offers = (json['content'] as List)
+          .map((data) => JobOffer.fromJson(data))
+          .toList();
 
-      // Handle the response
-      if (response.statusCode == 200) {
-        // Decode using utf8 to handle special characters
-        final decodedBody = utf8.decode(response.bodyBytes);
-        final List<dynamic> content = jsonDecode(decodedBody)['content'];
+      // Access the correct keys according to the backend response
+      final currentPage = json['page']?['number'] ?? 0;
+      final totalPages = json['page']?['totalPages'] ?? 1;
 
-        // Map the JSON to a list of JobOffer objects
-        return content.map((json) => JobOffer.fromJson(json)).toList();
-      } else {
-        throw HttpException(
-          'Failed to load job offers: ${response.statusCode} - ${response.reasonPhrase}',
-        );
-      }
-    } on SocketException {
-      throw const HttpException('Network error. Please check your connection.');
-    } on TimeoutException {
-      throw const HttpException('Request timed out. Please try again.');
-    } catch (e) {
-      throw Exception('An unexpected error occurred: $e');
+      return {
+        'offers': offers,
+        'currentPage': currentPage,
+        'totalPages': totalPages,
+      };
+    } else {
+      throw Exception('Failed to load job offers');
     }
   }
 }
