@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/features/programme/event/model/event_model.dart';
 import 'package:sabeel/features/programme/event/view_models/ticket_view_model.dart';
+import 'package:sabeel/features/auth/view_models/user_view_model.dart';
 import 'package:sabeel/features/programme/event/views/ticket_detail.dart';
 
 class EventDetailPage extends StatelessWidget {
@@ -127,40 +128,50 @@ class EventDetailPage extends StatelessWidget {
                       ),
                       onPressed: () async {
                         final ticketProvider = Provider.of<TicketProvider>(context, listen: false);
-                        // Assuming you have the user's ID and token
-                        final userId = "YOUR_USER_ID"; // Replace with actual user ID
-                        final authToken = "YOUR_AUTH_TOKEN"; // Replace with actual auth token
+                        final authProvider = Provider.of<AuthProvider>(context, listen: false); // Get the AuthProvider
 
-                        await ticketProvider.purchaseTicket(
-                          userId: userId,
-                          eventId: event.id,
-                          cost: 100.0, // Replace with actual cost
-                          section: '204',
-                          seat: 'B 14',
-                          authToken: authToken,
-                        );
+                        final userId = authProvider.userId;
+                        final authToken = authProvider.token;
+                        final String eventId = event.id;
+                        final cost = "100.0"; // Numeric string without currency symbols
 
-                        if (ticketProvider.errorMessage == null) {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => TicketDetailPage(
-                                eventTitle: event.title,
-                                location: event.location,
-                                date: event.date.toLocal().toString().split(' ')[0],
-                                time: event.time,
-                                section: '204',
-                                seat: 'B 14',
-                                cost: '100 SAR', // Replace with actual cost
-                                qrCode: 'assets/logoapp.png',
-                                ticketNumber: '12345678',
-                              ),
-                            ),
+                        if (authToken.isNotEmpty && userId.isNotEmpty) {
+                          await ticketProvider.purchaseTicket(
+                            userId: userId,
+                            eventId: eventId,
+                            cost: cost,
+                            section: '204',
+                            seat: 'B 14',
+                            authToken: authToken,
                           );
+
+                          if (ticketProvider.errorMessage == null) {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => TicketDetailPage(
+                                  eventTitle: event.title,
+                                  location: event.location,
+                                  eventId: eventId ,
+                                  date: event.date.toLocal().toString().split(' ')[0],
+                                  time: event.time,
+                                  section: '204',
+                                  seat: 'B 14',
+                                  cost: cost , // Use the string cost
+                                  qrCode: 'assets/logoapp.png',
+                                  ticketNumber: '12345678', // Replace with the actual ticket number
+                                ),
+                              ),
+                            );
+                          } else {
+                            // Handle error
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text(ticketProvider.errorMessage!)),
+                            );
+                          }
                         } else {
-                          // Handle error
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(ticketProvider.errorMessage!)),
+                            const SnackBar(content: Text("Authentication token or user ID is missing.")),
                           );
                         }
                       },

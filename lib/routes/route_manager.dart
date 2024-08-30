@@ -10,7 +10,6 @@ import 'package:sabeel/features/auth/views/success_page.dart';
 import 'package:sabeel/features/auth/views/verification_page.dart';
 import 'package:sabeel/features/home_page/views/home_view.dart';
 import 'package:sabeel/features/onBoarding/views/onboarding_view.dart';
-import 'package:sabeel/features/programme/event/views/succes_ticket.dart';
 import 'package:sabeel/features/programme/programme_screen.dart';
 import 'package:sabeel/features/settings/views/contact_page.dart';
 import 'package:sabeel/features/settings/views/faq_page.dart';
@@ -57,8 +56,7 @@ class RouteManager {
         return MaterialPageRoute(builder: (_) => const OnBoarding());
       case programme:
         return MaterialPageRoute(builder: (_) => const ProgrammeScreen());
-      case succes:
-        return MaterialPageRoute(builder: (_) => const TicketSuccessPage());
+    
       case signin:
         return MaterialPageRoute(builder: (_) => ChangeNotifierProvider(
             create: (_) => AuthProvider(),  // Provide AuthProvider for SignUpPage

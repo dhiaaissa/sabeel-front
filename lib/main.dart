@@ -8,17 +8,17 @@ import 'package:sabeel/features/programme/formation/view_model/training_view_mod
 import 'package:sabeel/routes/route_manager.dart';
 import 'package:sabeel/features/auth/view_models/user_view_model.dart';
 
-Future<void> main() async {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => AuthProvider()..loadToken()), 
+        ChangeNotifierProvider(create: (_) => AuthProvider()..loadToken()),
         ChangeNotifierProvider(create: (_) => JobProvider()),
         ChangeNotifierProvider(create: (_) => TrainingProvider()),
         ChangeNotifierProvider(create: (_) => EventProvider()),
-        ChangeNotifierProvider(create: (_) => TicketProvider())
+        ChangeNotifierProvider(create: (_) => TicketProvider()),
       ],
       child: const MyApp(),
     ),
@@ -32,8 +32,10 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
-      onPopInvoked: (bool shouldPop) => _onWillPop(shouldPop),
+    return WillPopScope(
+      onWillPop: () async {
+        return _onWillPop();
+      },
       child: MaterialApp(
         navigatorKey: MyApp.navigatorKey,
         debugShowCheckedModeBanner: false,
@@ -44,7 +46,7 @@ class MyApp extends StatelessWidget {
     );
   }
 
-  void _onWillPop(bool shouldPop) {
+  Future<bool> _onWillPop() async {
     final currentState = MyApp.navigatorKey.currentState;
     final currentRoute = currentState?.overlay?.context != null
         ? ModalRoute.of(currentState!.overlay!.context)?.settings.name
@@ -52,12 +54,15 @@ class MyApp extends StatelessWidget {
 
     if (currentRoute == RouteManager.signin || currentRoute == RouteManager.loadingPage) {
       // Prevent back navigation on the sign-in page and loading page
-      return;
+      return false;
     }
 
     // Allow back navigation if there's a previous route to pop
     if (currentState?.canPop() ?? false) {
       currentState?.pop();
+      return false;
     }
+    
+    return true;
   }
 }

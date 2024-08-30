@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:sabeel/features/programme/event/view_models/ticket_view_model.dart';
+import 'package:sabeel/features/auth/view_models/user_view_model.dart';
 
 class TicketDetailPage extends StatelessWidget {
   final String eventTitle;
@@ -10,6 +14,7 @@ class TicketDetailPage extends StatelessWidget {
   final String cost;
   final String qrCode; // Path to QR code image
   final String ticketNumber;
+  final String eventId; // Ensure eventId is passed correctly
 
   const TicketDetailPage({
     Key? key,
@@ -22,6 +27,7 @@ class TicketDetailPage extends StatelessWidget {
     required this.cost,
     required this.qrCode,
     required this.ticketNumber,
+    required this.eventId,
   }) : super(key: key);
 
   @override
@@ -84,8 +90,44 @@ class TicketDetailPage extends StatelessWidget {
             ),
             const SizedBox(height: 16.0),
             ElevatedButton(
-              onPressed: () {
-                Navigator.pushReplacementNamed(context,"/succes" );
+              onPressed: () async {
+                final ticketProvider = Provider.of<TicketProvider>(context, listen: false);
+                final authProvider = Provider.of<AuthProvider>(context, listen: false);
+
+                final userId = authProvider.userId;
+                final authToken = authProvider.token;
+
+                if (authToken.isNotEmpty && userId.isNotEmpty) {
+                  await ticketProvider.purchaseTicket(
+                    userId: userId,
+                    eventId: eventId,
+                    cost: cost,
+                    section: section,
+                    seat: seat,
+                    authToken: authToken,
+                  );
+
+                  if (ticketProvider.paymentUrl != null) {
+                    final String extractedUrl = ticketProvider.paymentUrl!.split(' ').last;
+                    final Uri paymentUri = Uri.parse(extractedUrl);
+
+                    if (await canLaunchUrl(paymentUri)) {
+                      await launchUrl(paymentUri, mode: LaunchMode.externalApplication);
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text("Could not launch payment URL")),
+                      );
+                    }
+                  } else {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(ticketProvider.errorMessage ?? "An error occurred")),
+                    );
+                  }
+                } else {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text("Authentication token or user ID is missing.")),
+                  );
+                }
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.purple,

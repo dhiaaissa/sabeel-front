@@ -41,7 +41,6 @@ class _SignInPageState extends State<SignInPage> {
 void _handleGoogleSignIn() async {
   await Provider.of<AuthProvider>(context, listen: false).signInWithGoogle();
 
-  final authResponse = Provider.of<AuthProvider>(context, listen: false).authResponse;
 
 
     // Proceed to home if successful

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
@@ -8,6 +9,9 @@ import 'package:sabeel/services/auth_service.dart';
 import '../model/sign_up_dto.dart';
 import '../model/auth_response.dart';
 import 'package:http/http.dart' as http;
+import 'package:path_provider/path_provider.dart';
+import 'package:mime/mime.dart';
+import 'package:http_parser/http_parser.dart';
 
 class AuthProvider with ChangeNotifier {
   final AuthService _authService = AuthService();
@@ -304,6 +308,80 @@ class AuthProvider with ChangeNotifier {
     } finally {
       _isLoading = false;
       notifyListeners();
+    }
+  }
+
+   Future<void> uploadResume(File resumeFile) async {
+    try {
+      final mimeTypeData = lookupMimeType(resumeFile.path, headerBytes: [0xFF, 0xD8])?.split('/');
+      final uri = Uri.parse('http://10.0.2.2:8080/api/v1/users/upload-resume');
+      final request = http.MultipartRequest('POST', uri);
+
+      request.headers['Authorization'] = 'Bearer $_token';
+
+      request.files.add(
+        await http.MultipartFile.fromPath(
+          'file',
+          resumeFile.path,
+          contentType: MediaType(mimeTypeData![0], mimeTypeData[1]),
+        ),
+      );
+
+      final response = await request.send();
+      if (response.statusCode == 200) {
+        print('Resume uploaded successfully');
+      } else {
+        print('Failed to upload resume');
+      }
+    } catch (e) {
+      print('Exception occurred while uploading resume: $e');
+    }
+  }
+
+  Future<void> uploadDiploma(File diplomaFile) async {
+    try {
+      final mimeTypeData = lookupMimeType(diplomaFile.path, headerBytes: [0xFF, 0xD8])?.split('/');
+      final uri = Uri.parse('http://10.0.2.2:8080/api/v1/users/upload-diplom');
+      final request = http.MultipartRequest('POST', uri);
+
+      request.headers['Authorization'] = 'Bearer $_token';
+
+      request.files.add(
+        await http.MultipartFile.fromPath(
+          'file',
+          diplomaFile.path,
+          contentType: MediaType(mimeTypeData![0], mimeTypeData[1]),
+        ),
+      );
+
+      final response = await request.send();
+      if (response.statusCode == 200) {
+        print('Diploma uploaded successfully');
+      } else {
+        print('Failed to upload diploma');
+      }
+    } catch (e) {
+      print('Exception occurred while uploading diploma: $e');
+    }
+  }
+
+  Future<File?> downloadUserFile(String fileName) async {
+    try {
+      final uri = Uri.parse('http://10.0.2.2:8080/api/v1/users/downloadartFileCv/$fileName');
+      final response = await http.get(uri, headers: {'Authorization': 'Bearer $_token'});
+
+      if (response.statusCode == 200) {
+        final bytes = response.bodyBytes;
+        final tempDir = await getTemporaryDirectory();
+        final file = File('${tempDir.path}/$fileName');
+        return await file.writeAsBytes(bytes);
+      } else {
+        print('Failed to download file');
+        return null;
+      }
+    } catch (e) {
+      print('Exception occurred while downloading file: $e');
+      return null;
     }
   }
 }

@@ -7,8 +7,8 @@ import 'package:sabeel/features/settings/views/settings_page.dart';
 
 import 'package:sabeel/widgets/bottom_nav_bar.dart';
 import 'package:sabeel/widgets/daily_checkin_card.dart';
-import 'package:sabeel/widgets/job_offers_card.dart';
 import 'package:sabeel/widgets/missions_card.dart';
+import 'package:sabeel/widgets/recomended_job.dart';
 import 'package:sabeel/widgets/recommended_events_card.dart';
 import 'package:sabeel/widgets/trainings_card.dart';
 
@@ -117,7 +117,7 @@ class HomeContent extends StatelessWidget {
               SizedBox(height: 16.0),
               RecommendedEventsCard(),
               SizedBox(height: 16.0),
-              JobOffersCard(),
+              RecommendedJobOffersCard(),
               SizedBox(height: 16.0),
               MissionsCard(),
             ],

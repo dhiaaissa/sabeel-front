@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/features/programme/emplois/view_model/job_view_model.dart';
-import 'package:sabeel/widgets/emplois_card.dart';
+import 'package:sabeel/widgets/job_card.dart';
 import 'emploi_detail_page.dart';
 import 'package:sabeel/widgets/search_bar.dart' as custom;
 

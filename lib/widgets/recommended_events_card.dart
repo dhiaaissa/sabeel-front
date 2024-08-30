@@ -68,7 +68,7 @@ class RecommendedEventsCard extends StatelessWidget {
                       return EventCard(
                         event: event,
                         onPressed: () {
-                          // Handle button press
+                 
                         },
                       );
                     }).toList(),

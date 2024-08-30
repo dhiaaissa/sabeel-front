@@ -34,4 +34,22 @@ class JobService {
       throw Exception('Failed to load job offers');
     }
   }
+
+
+    Future<List<JobOffer>> getRecommendedJobs(String token) async {
+    final response = await http.get(
+      Uri.parse('$baseUrl/recommandations'),
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer $token', // Ensure to pass the token for authenticated request
+      },
+    );
+
+    if (response.statusCode == 200) {
+      final json = jsonDecode(utf8.decode(response.bodyBytes));
+      return (json as List).map((data) => JobOffer.fromJson(data)).toList();
+    } else {
+      throw Exception('Failed to load recommended job offers');
+    }
+  }
 }

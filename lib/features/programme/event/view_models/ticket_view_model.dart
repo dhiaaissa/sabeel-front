@@ -11,10 +11,11 @@ class TicketProvider with ChangeNotifier {
   String? get errorMessage => _errorMessage;
   String? get paymentUrl => _paymentUrl;
 
+  /// Purchases a ticket and stores the payment URL or an error message.
   Future<void> purchaseTicket({
     required String userId,
     required String eventId,
-    required double cost,
+    required String cost,
     required String section,
     required String seat,
     required String authToken,
@@ -29,7 +30,7 @@ class TicketProvider with ChangeNotifier {
         cost: cost,
         section: section,
         seat: seat,
-        authToken: authToken,
+        token: authToken, // Pass the token correctly
       );
       _errorMessage = null;
     } catch (error) {
@@ -41,6 +42,7 @@ class TicketProvider with ChangeNotifier {
     }
   }
 
+  /// Verifies the payment and saves the ticket. Stores an error message if it fails.
   Future<void> verifyPaymentAndSaveTicket({
     required String paymentId,
     required String userId,
@@ -70,5 +72,12 @@ class TicketProvider with ChangeNotifier {
       _isLoading = false;
       notifyListeners();
     }
+  }
+
+  /// Resets the payment URL and error message (useful when reusing the provider).
+  void reset() {
+    _paymentUrl = null;
+    _errorMessage = null;
+    notifyListeners();
   }
 }

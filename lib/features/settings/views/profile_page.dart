@@ -1,6 +1,8 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sabeel/features/auth/view_models/user_view_model.dart'; 
+import 'package:sabeel/features/auth/view_models/user_view_model.dart';
+import 'package:file_picker/file_picker.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({Key? key}) : super(key: key);
@@ -17,23 +19,19 @@ class _ProfilePageState extends State<ProfilePage> {
   final TextEditingController _skillsController = TextEditingController();
   String _gender = 'Femme';
 
-@override
-void initState() {
-  super.initState();
-  final authProvider = Provider.of<AuthProvider>(context, listen: false);
+  @override
+  void initState() {
+    super.initState();
+    final authProvider = Provider.of<AuthProvider>(context, listen: false);
 
-  // Populate the form fields with existing user data from AuthProvider
-  final currentUser = authProvider.currentUser;
-  if (currentUser != null) {
-    _nameController.text = "${currentUser.firstName} ${currentUser.lastName}";
-    _phoneController.text = currentUser.phoneNumber ?? '';
-    _emailController.text = currentUser.email;
-    _skillsController.text = currentUser.skills ?? ''; 
-    
-    // _gender = currentUser.gender ?? 'Femme'; 
+    final currentUser = authProvider.currentUser;
+    if (currentUser != null) {
+      _nameController.text = "${currentUser.firstName} ${currentUser.lastName}";
+      _phoneController.text = currentUser.phoneNumber ?? '';
+      _emailController.text = currentUser.email;
+      _skillsController.text = currentUser.skills ?? ''; 
+    }
   }
-}
-
 
   InputDecoration _inputDecoration(String labelText, {Widget? suffixIcon}) {
     return InputDecoration(
@@ -48,6 +46,30 @@ void initState() {
       labelStyle: TextStyle(color: Colors.grey.shade700),
       suffixIcon: suffixIcon,
     );
+  }
+
+  Future<void> _pickAndUploadResume() async {
+    final result = await FilePicker.platform.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: ['pdf', 'doc', 'docx'],
+    );
+    if (result != null) {
+      final file = File(result.files.single.path!);
+      final authProvider = Provider.of<AuthProvider>(context, listen: false);
+      await authProvider.uploadResume(file);
+    }
+  }
+
+  Future<void> _pickAndUploadDiploma() async {
+    final result = await FilePicker.platform.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: ['pdf', 'doc', 'docx'],
+    );
+    if (result != null) {
+      final file = File(result.files.single.path!);
+      final authProvider = Provider.of<AuthProvider>(context, listen: false);
+      await authProvider.uploadDiploma(file);
+    }
   }
 
   @override
@@ -103,7 +125,7 @@ void initState() {
               const SizedBox(height: 20),
               TextFormField(
                 controller: _emailController,
-                readOnly: true, // Email is typically not editable
+                readOnly: true,
                 decoration: _inputDecoration('Email', suffixIcon: const Icon(Icons.lock)),
               ),
               const SizedBox(height: 20),
@@ -197,18 +219,36 @@ void initState() {
                 ],
               ),
               const SizedBox(height: 20),
-              Text(
-                'INFORMATIONS PROFESSIONNELLES',
-                style: TextStyle(
-                  color: Colors.grey.shade700,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16.0,
-                ),
-              ),
-              const SizedBox(height: 10),
               TextFormField(
                 controller: _skillsController,
                 decoration: _inputDecoration('Compétences'),
+              ),
+              const SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  ElevatedButton.icon(
+                    onPressed: _pickAndUploadResume,
+                    icon: const Icon(Icons.upload_file,color: Colors.white,),
+                    label: const Text("Télécharger CV",
+                      style: TextStyle(fontSize: 14.0, color: Colors.white),),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.deepPurple,
+                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                      
+                    ),
+                  ),
+                  ElevatedButton.icon(
+                    onPressed: _pickAndUploadDiploma,
+                    icon: const Icon(Icons.upload_file,color: Colors.white,),
+                    label: const Text("Télécharger Diplôme",
+                      style: TextStyle(fontSize: 14.0, color: Colors.white),),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.deepPurple,
+                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 30),
               SizedBox(
@@ -216,8 +256,6 @@ void initState() {
                 child: ElevatedButton(
                   onPressed: () {
                     if (_formKey.currentState?.validate() ?? false) {
-                     
-                      Navigator.pushNamedAndRemoveUntil(context, '/home', (route) => false);
                       final authProvider = Provider.of<AuthProvider>(context, listen: false);
                       final fullName = _nameController.text.split(" ");
                       final firstName = fullName.isNotEmpty ? fullName.first : "";
@@ -237,9 +275,7 @@ void initState() {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(content: Text('Failed to update profile: $error')),
                         );
-                      }
-                      )
-                      ;
+                      });
                     }
                   },
                   style: ElevatedButton.styleFrom(
@@ -249,8 +285,7 @@ void initState() {
                   ),
                   child: const Text(
                     'Sauvegarder',
-                    style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold,color: Colors.white),
-                   
+                    style: TextStyle(fontSize: 16.0, color: Colors.white),
                   ),
                 ),
               ),

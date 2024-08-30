@@ -1,13 +1,32 @@
 import 'package:flutter/material.dart';
 
 class TicketSuccessPage extends StatelessWidget {
-  const TicketSuccessPage({super.key});
+  final String eventTitle;
+  final String location;
+  final String date;
+  final String time;
+  final String section;
+  final String seat;
+  final String cost;
+  final String ticketNumber;
+
+  const TicketSuccessPage({
+    Key? key,
+    required this.eventTitle,
+    required this.location,
+    required this.date,
+    required this.time,
+    required this.section,
+    required this.seat,
+    required this.cost,
+    required this.ticketNumber,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(''),
+        title: const Text('Paiement Réussi'),
         backgroundColor: Colors.white,
         iconTheme: const IconThemeData(color: Color(0xff111928)),
       ),
@@ -22,25 +41,38 @@ class TicketSuccessPage extends StatelessWidget {
             ),
             const SizedBox(height: 16.0),
             const Center(
-              child: Text('Paiement réussi', style: TextStyle(fontSize: 20.0, fontWeight: FontWeight.bold)),
+              child: Text(
+                'Paiement réussi',
+                style: TextStyle(fontSize: 20.0, fontWeight: FontWeight.bold),
+              ),
             ),
             const SizedBox(height: 24.0),
             Card(
               elevation: 2.0,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.0)),
-              child: const Padding(
-                padding: EdgeInsets.all(16.0),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12.0),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(16.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Jeu de charité', style: TextStyle(fontSize: 18.0, fontWeight: FontWeight.bold)),
-                    SizedBox(height: 4.0),
-                    Text('10 Juin 2022  •  7:00 - 12:00 PM'),
-                    SizedBox(height: 8.0),
+                    Text(
+                      eventTitle,
+                      style: const TextStyle(
+                        fontSize: 18.0,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 4.0),
+                    Text('$date  •  $time'),
+                    const SizedBox(height: 8.0),
                     Text('x1 Billet adulte'),
-                    Text('B 14'),
-                    SizedBox(height: 8.0),
-                    Text('Votre paiement a réussi !!', style: TextStyle(color: Colors.green)),
+                    Text('Section: $section, Siège: $seat'),
+                    const SizedBox(height: 8.0),
+                    Text('Coût: $cost', style: const TextStyle(color: Colors.green)),
+                    const SizedBox(height: 8.0),
+                    Text('Numéro du billet: $ticketNumber'),
                   ],
                 ),
               ),
@@ -48,13 +80,19 @@ class TicketSuccessPage extends StatelessWidget {
             const SizedBox(height: 16.0),
             ElevatedButton(
               onPressed: () {
-            Navigator.pushReplacementNamed(context,"/home" );              },
+                Navigator.pushReplacementNamed(context, "/home");
+              },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.purple,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30.0)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(30.0),
+                ),
                 padding: const EdgeInsets.symmetric(vertical: 16.0),
               ),
-              child: const Text('Retour à l\'accueil', style: TextStyle(color: Colors.white, fontSize: 16.0)),
+              child: const Text(
+                'Retour à l\'accueil',
+                style: TextStyle(color: Colors.white, fontSize: 16.0),
+              ),
             ),
           ],
         ),

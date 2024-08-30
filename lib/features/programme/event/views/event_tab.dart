@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sabeel/features/programme/event/model/event_model.dart';
 import 'package:sabeel/features/programme/event/view_models/event_view_model.dart';
 import 'package:sabeel/features/programme/event/views/event_detail_page.dart';
 import 'package:sabeel/widgets/event_card.dart';
