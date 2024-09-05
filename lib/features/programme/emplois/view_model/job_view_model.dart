@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sabeel/features/auth/view_models/user_view_model.dart';
 import 'package:sabeel/features/programme/emplois/model/job_offer_model.dart';
 import 'package:sabeel/services/job_service.dart';
 
@@ -6,14 +7,14 @@ class JobProvider with ChangeNotifier {
   final JobService _jobService = JobService();
 
   List<JobOffer> _jobOffers = [];
-    List<JobOffer> _recommendedJobs = []; // Store recommended jobs
+  List<JobOffer> _recommendedJobs = []; // Store recommended jobs
   int _currentPage = 0;
   int _totalPages = 1;
   bool _isLoading = false;
   String? _errorMessage;
 
   List<JobOffer> get jobOffers => _jobOffers;
-   List<JobOffer> get recommendedJobs => _recommendedJobs; // Expose recommended jobs
+  List<JobOffer> get recommendedJobs => _recommendedJobs; // Expose recommended jobs
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
   int get currentPage => _currentPage;
@@ -36,6 +37,28 @@ class JobProvider with ChangeNotifier {
       notifyListeners();
     }
   }
+Future<void> fetchRecommendedJobs(AuthProvider authProvider) async {
+    _isLoading = true;
+    notifyListeners();
+
+    try {
+      final String authToken = authProvider.token;
+      
+
+      // Fetch recommended jobs using the token
+      final List<JobOffer> recommendedJobs = await _jobService.getRecommendedJobs(authToken);
+   
+      _recommendedJobs = recommendedJobs;
+      _errorMessage = null;
+    } catch (error) {
+      _errorMessage = error.toString();
+      print('Error fetching recommended jobs: $_errorMessage'); // Debug print
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
 
   void nextPage() {
     if (_currentPage < _totalPages - 1) {
@@ -48,21 +71,4 @@ class JobProvider with ChangeNotifier {
       fetchJobOffers(page: _currentPage - 1);
     }
   }
-
-
-  Future<void> fetchRecommendedJobs(String token) async {
-    _isLoading = true;
-    notifyListeners();
-
-    try {
-      _recommendedJobs = await _jobService.getRecommendedJobs(token);
-      _errorMessage = null;
-    } catch (error) {
-      _errorMessage = error.toString();
-    } finally {
-      _isLoading = false;
-      notifyListeners();
-    }
-  }
-
 }

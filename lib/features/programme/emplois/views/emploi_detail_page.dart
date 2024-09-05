@@ -56,7 +56,7 @@ class JobOfferDetailPage extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  _buildDetailItem('Salaire', jobOffer.date ?? 'N/A'), // Replace with actual salary field if available
+                  _buildDetailItem('Salaire', jobOffer.postDate ?? 'N/A'), // Replace with actual salary field if available
                   _buildDetailItem('Type d\'emploi', jobOffer.place ?? 'N/A'), // Replace with job type if available
                   _buildDetailItem('nbplace', jobOffer.nbPosts ?? 'N/A'), // Replace with position if available
                 ],

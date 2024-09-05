@@ -10,7 +10,7 @@ class MissionDetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
+      appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
@@ -53,35 +53,36 @@ class MissionDetailPage extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              mission.title, // assuming description is a field in Mission
+              mission.description,
               style: TextStyle(
                 fontSize: 16,
                 color: Colors.grey[800],
                 height: 1.5,
               ),
             ),
-             const Spacer(),
-              ElevatedButton(
-  style: ElevatedButton.styleFrom(
-    foregroundColor: Colors.white, backgroundColor: Colors.purple, 
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(30.0), 
-    ),
-    minimumSize: const Size(double.infinity, 50), 
-  ),
-   onPressed: () {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => const SurveyPage(),
-      ),
-    );
-  },
-  child: const Text(
-    'Rejoindre',
-    style: TextStyle(fontSize: 16),
-  ),
-)
+            const Spacer(),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                foregroundColor: Colors.white,
+                backgroundColor: Colors.purple,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(30.0),
+                ),
+                minimumSize: const Size(double.infinity, 50),
+              ),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const SurveyPage(),
+                  ),
+                );
+              },
+              child: const Text(
+                'Rejoindre',
+                style: TextStyle(fontSize: 16),
+              ),
+            ),
           ],
         ),
       ),

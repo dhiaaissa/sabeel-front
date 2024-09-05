@@ -21,7 +21,6 @@ class JobService {
           .map((data) => JobOffer.fromJson(data))
           .toList();
 
-      // Access the correct keys according to the backend response
       final currentPage = json['page']?['number'] ?? 0;
       final totalPages = json['page']?['totalPages'] ?? 1;
 
@@ -35,21 +34,24 @@ class JobService {
     }
   }
 
-
-    Future<List<JobOffer>> getRecommendedJobs(String token) async {
+  Future<List<JobOffer>> getRecommendedJobs(String token) async {
+    print('Token of jobs recommendation being sent: $token');
     final response = await http.get(
       Uri.parse('$baseUrl/recommandations'),
       headers: {
+        'Authorization': 'Bearer $token',  // Token included in the Authorization header
         'Content-Type': 'application/json',
-        'Authorization': 'Bearer $token', // Ensure to pass the token for authenticated request
       },
     );
 
+   
+
     if (response.statusCode == 200) {
-      final json = jsonDecode(utf8.decode(response.bodyBytes));
-      return (json as List).map((data) => JobOffer.fromJson(data)).toList();
+      final List<dynamic> jsonList = json.decode(response.body);
+    
+      return jsonList.map((json) => JobOffer.fromJson(json)).toList();
     } else {
-      throw Exception('Failed to load recommended job offers');
+      throw Exception('Failed to load recommended jobs');
     }
   }
 }

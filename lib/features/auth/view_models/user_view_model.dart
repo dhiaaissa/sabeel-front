@@ -59,8 +59,8 @@ class AuthProvider with ChangeNotifier {
     await prefs.setString('token', token);
     await prefs.setString('userId', userId);
 
-    print("Token set: $_token"); // Debug: Print token when it is set
-    print("User ID set: $_userId"); // Debug: Print userId when it is set
+    //print("Token set: $_token"); // Debug: Print token when it is set
+    //print("User ID set: $_userId"); // Debug: Print userId when it is set
 
     // Now that both are set, load the current user
     await loadCurrentUser();
@@ -78,28 +78,28 @@ class AuthProvider with ChangeNotifier {
     _token = prefs.getString('token') ?? "";
     _userId = prefs.getString('userId') ?? "";
 
-    print("Loaded token: $_token"); // Debug: Print loaded token
-    print("Loaded userId: $_userId"); // Debug: Print loaded userId
+    //print("Loaded token: $_token"); // Debug: Print loaded token
+    //print("Loaded userId: $_userId"); // Debug: Print loaded userId
 
     if (_token.isNotEmpty && _userId.isNotEmpty) {
       await loadCurrentUser();
     } else {
-      print("Token or userId is empty, cannot load user");
+      //print("Token or userId is empty, cannot load user");
     }
   }
  Future<void> loadCurrentUser() async {
     if (_token.isNotEmpty && _userId.isNotEmpty) {
-      print("Loading current user with token: $_token and userId: $_userId"); // Debug: Print token and userId before loading user
+      //print("Loading current user with token: $_token and userId: $_userId"); // Debug: Print token and userId before loading user
       UserDto? user = await _authService.getCurrentUser(_token, _userId);
       if (user != null) {
         _currentUser = user;
-        print("User loaded: ${user.firstName} ${user.lastName}"); // Debug: Print user name after loading
+        //print("User loaded: ${user.firstName} ${user.lastName}"); // Debug: Print user name after loading
         notifyListeners();
       } else {
-        print("Failed to load user");
+        //print("Failed to load user");
       }
     } else {
-      print("Token or userId is empty, cannot load user");
+      //print("Token or userId is empty, cannot load user");
     }
   }
 
@@ -123,10 +123,10 @@ class AuthProvider with ChangeNotifier {
         if (userId.isNotEmpty) {
           await setTokenAndUserId(token, userId); // Set both token and userId together
         } else {
-          print('Failed to extract userId from token.');
+         // print('Failed to extract userId from token.');
         }
       } else {
-        print('Login was successful, but token is missing.');
+        //print('Login was successful, but token is missing.');
       }
 
       if (rememberMe) {
@@ -134,7 +134,7 @@ class AuthProvider with ChangeNotifier {
       }
     }
   } catch (error) {
-    print("Login error: $error");
+    //print("Login error: $error");
     _authResponse = AuthResponse(error: error.toString());
   } finally {
     _isLoading = false;
@@ -261,7 +261,7 @@ class AuthProvider with ChangeNotifier {
       _authResponse = AuthResponse(error: 'Google sign-in was aborted or failed.');
     }
   } catch (error) {
-    print("Google Sign-In Error: $error");
+    //print("Google Sign-In Error: $error");
     _authResponse = AuthResponse(error: error.toString());
   } finally {
     _isLoading = false;
@@ -300,7 +300,7 @@ class AuthProvider with ChangeNotifier {
           _userName = "$firstName $lastName"; // Optionally update displayed user name
           notifyListeners();
         } else {
-          print("Failed to update profile");
+          //print("Failed to update profile");
         }
       }
     } catch (error) {
@@ -329,9 +329,9 @@ class AuthProvider with ChangeNotifier {
 
       final response = await request.send();
       if (response.statusCode == 200) {
-        print('Resume uploaded successfully');
+       // print('Resume uploaded successfully');
       } else {
-        print('Failed to upload resume');
+       // print('Failed to upload resume');
       }
     } catch (e) {
       print('Exception occurred while uploading resume: $e');

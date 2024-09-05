@@ -29,6 +29,15 @@ class _HomePageState extends State<HomePage> {
     const SettingsPage(),
   ];
 
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final authProvider = Provider.of<AuthProvider>(context, listen: false);
+      authProvider.loadToken(); // Load token and user ID from shared preferences and trigger loadCurrentUser
+    });
+  }
+
   void _onBottomNavTap(int index) {
     if (index >= 0 && index < _pages.length) {
       setState(() {
@@ -37,46 +46,36 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
-  Future<bool> _onWillPop() async {
-    if (_currentIndex == 0) {
-      // If on the home page, do nothing or exit the app
-      return false; // Prevent navigating back
-    } else {
-      // Otherwise, navigate to the home tab
-      setState(() {
-        _currentIndex = 0;
-      });
-      return false; // Prevent navigating back to sign-in
-    }
-  }
-   @override
-@override
-void initState() {
-  super.initState();
-  final authProvider = Provider.of<AuthProvider>(context, listen: false);
-  authProvider.loadToken(); // Load token and user ID from shared preferences and trigger loadCurrentUser
-}
-  
-
   @override
   Widget build(BuildContext context) {
-        final authProvider = Provider.of<AuthProvider>(context); // Correctly initialize authProvider
+    final authProvider = Provider.of<AuthProvider>(context);
 
-    return PopScope(
-      canPop: false,
+    return WillPopScope(
+      onWillPop: () async {
+        if (_currentIndex == 0) {
+          // If on the home page, do nothing or exit the app
+          return false; // Prevent navigating back
+        } else {
+          // Otherwise, navigate to the home tab
+          setState(() {
+            _currentIndex = 0;
+          });
+          return false; // Prevent navigating back to sign-in
+        }
+      },
       child: Scaffold(
         appBar: _currentIndex == 0 || _currentIndex == 1 || _currentIndex == 2 || _currentIndex == 3
             ? AppBar(
                 automaticallyImplyLeading: false, // Remove the back button
-                title: Text(_currentIndex == 0
-                    ?'Bonjour, ${authProvider.userName}'
-                    : _currentIndex == 1
-                        ? 'Programme'
-                        : _currentIndex == 2
-                            ? 'Mission'
-                           : _currentIndex == 3
-                           ? 'Parametre'
-                           :" "),
+                title: Text(
+                  _currentIndex == 0
+                      ? 'Bonjour, ${authProvider.userName}'
+                      : _currentIndex == 1
+                          ? 'Programme'
+                          : _currentIndex == 2
+                              ? 'Mission'
+                              : 'Parametre',
+                ),
                 backgroundColor: const Color(0xFF6E63A9),
                 shape: const RoundedRectangleBorder(
                   borderRadius: BorderRadius.vertical(
@@ -105,21 +104,21 @@ class HomeContent extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.vertical(top: Radius.circular(20.0)),
       ),
-      child: const SingleChildScrollView(
+      child: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.all(16.0),
+          padding: const EdgeInsets.all(16.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              DailyCheckInCard(),
-              SizedBox(height: 16.0),
-              RecommendedTrainingsCard(),
-              SizedBox(height: 16.0),
-              RecommendedEventsCard(),
-              SizedBox(height: 16.0),
-              RecommendedJobOffersCard(),
-              SizedBox(height: 16.0),
-              MissionsCard(),
+              const DailyCheckInCard(),
+              const SizedBox(height: 16.0),
+              const RecommendedTrainingsCard(),
+              const SizedBox(height: 16.0),
+              const RecommendedEventsCard(),
+              const SizedBox(height: 16.0),
+              const RecommendedJobOffersCard(),
+              const SizedBox(height: 16.0),
+              const MissionsCard(),
             ],
           ),
         ),

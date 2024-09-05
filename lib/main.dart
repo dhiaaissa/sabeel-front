@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/consts/styles.dart';
+import 'package:sabeel/features/mission/view_models/mission_view_model.dart';
 import 'package:sabeel/features/programme/emplois/view_model/job_view_model.dart';
 import 'package:sabeel/features/programme/event/view_models/event_view_model.dart';
 import 'package:sabeel/features/programme/event/view_models/ticket_view_model.dart';
@@ -19,6 +20,7 @@ void main() async {
         ChangeNotifierProvider(create: (_) => TrainingProvider()),
         ChangeNotifierProvider(create: (_) => EventProvider()),
         ChangeNotifierProvider(create: (_) => TicketProvider()),
+        ChangeNotifierProvider(create: (_) => MissionProvider()),
       ],
       child: const MyApp(),
     ),

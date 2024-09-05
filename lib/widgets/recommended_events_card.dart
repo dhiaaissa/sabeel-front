@@ -24,9 +24,7 @@ class RecommendedEventsCard extends StatelessWidget {
 
         List<EventModel> events = eventProvider.events;
 
-        if (events.isEmpty) {
-          return const Center(child: Text("No recommended events available."));
-        }
+       
 
         return Card(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.0)),
